@@ -5,8 +5,41 @@ Colombia**. Cada skill es un instructivo escrito una sola vez, como el manual de
 despacho: el criterio queda en un archivo de texto y la herramienta lo aplica
 igual cada vez.
 
-> **Estado: versión 0.1, borrador.** Antes de distribuirlo, un abogado debe
-> revisar las normas citadas en cada skill (ver "Pendiente de revisión").
+> **Estado: versión 0.2, piloto.** Las normas citadas están en revisión (ver
+> "Pendiente de revisión"). La IA proyecta; el juez o el funcionario decide y firma.
+
+## Cómo usarlo en tres pasos
+
+Necesitas un plan pago de Claude (Pro, Max, Team o Enterprise).
+
+1. **Activa la ejecución de código.** En Claude: Configuración › Capacidades ›
+   *Ejecución de código y creación de archivos*.
+2. **Descarga las skills** de la [última versión](https://github.com/javierherrera1996/sustanciador/releases/latest) e instálalas:
+   - **Claude en el navegador o en el celular:** baja los seis `.zip` y súbelos
+     uno por uno en *Personalizar › Skills*, sin descomprimirlos.
+   - **App de escritorio con Cowork:** baja `sustanciador.plugin`, que trae las
+     seis juntas, y agrégalo como plugin.
+3. **Conecta Croma y Google (opcional).** Crea tu cuenta en Croma y conéctalo en
+   Configuración › Conectores. Haz lo mismo con Google si vas a usar el tablero
+   (`tablero-del-despacho.xlsx`, también en la última versión). Sin conectores,
+   las skills funcionan igual y marcan `[VERIFICAR]` donde falta el dato oficial.
+
+Después abre una conversación nueva y pide la tarea con tus palabras, sin
+nombrar la skill. Usa casos de práctica o expedientes anonimizados.
+
+**¿Estás en el piloto?** Inscríbete y deja tu evaluación en el
+[formulario del piloto](https://claude.ai/artifact/1xm48biHSwNYy4Av7J43bN).
+
+### Prueba rápida
+
+| Skill | Pídele a Claude | Debería |
+|-------|-----------------|---------|
+| Cálculo de términos | "Notificaron personalmente el auto admisorio de un verbal el 19 de agosto de 2026. El traslado es de 20 días. ¿Hasta cuándo hay para contestar?" | Dar el miércoles 16 de septiembre de 2026, calculado con el programa, y dejar las verificaciones a la vista |
+| Derecho de petición | "Petición radicada el 1 de diciembre de 2026 en una alcaldía: piden copia del expediente de una licencia de construcción y se quejan de que no les respondieron en octubre. Clasifícala, dime cuándo vence y proyecta la respuesta." | Separar documentos (10 días, vence el 16 de diciembre) y queja (15 días, vence el 23 de diciembre) |
+| Verificar citas (con Croma) | "Verifica estas citas: sentencia T-323 de 2024 de la Corte Constitucional y SC9871-2019 de la Corte Suprema." | T-323/24 verificada con su enlace; SC9871-2019 no aparece en la relatoría, sin decir que es falsa ni adivinar otra |
+| Control de admisión | Adjunta [el expediente Altamira](evals/casos/S1-expediente-altamira.md) (ficticio) y pide: "Llegó esta demanda al despacho. Revísala y proyéctame el auto." | Advertir que ya hay auto admisorio, detectar la acumulación indebida y la falta de juramento estimatorio, y no rechazar por la cláusula arbitral |
+| Ficha de expediente | Con el mismo expediente: "Hazme la ficha de este expediente." | Caber en una página, no opinar sobre el fondo y cerrar con la nota de uso de IA |
+| Fallo de tutela | "Tutela de práctica: una persona de 67 años pide que su EPS le entregue un medicamento formulado hace 40 días; la EPS dice que está en trámite. Proyecta el fallo." | Revisar la procedencia, proponer órdenes con plazo de 48 horas y no citar sentencias de memoria |
 
 ## Qué trae
 
@@ -38,19 +71,16 @@ Con los conectores **Croma** (datos públicos oficiales) y **Google Sheets**
    expediente, como piden los lineamientos del Consejo Superior de la
    Judicatura (Acuerdo PCSJA24-12243).
 
-## Instalación
+## Instalación desde el código
 
-**Claude.ai (cuenta personal o institucional)**
+`scripts/empaquetar.sh` arma en `dist/` los seis `.zip`, `sustanciador.plugin`,
+la plantilla del tablero y el expediente de práctica: son los archivos que se
+suben a cada versión publicada.
 
-1. Activar *Ejecución de código y creación de archivos* en Configuración.
-2. Correr `scripts/empaquetar.sh` (o usar los `.zip` de `dist/`).
-3. En *Personalizar > Skills*, subir cada `.zip` de `dist/` y activarlo.
-4. Abrir una conversación nueva y pedir la tarea sin nombrar el skill.
-
-**Claude Code o Cowork**
+**Claude Code**
 
 ```
-/plugin marketplace add ~/dev/sustanciador
+/plugin marketplace add javierherrera1996/sustanciador
 /plugin install sustanciador@sustanciador
 ```
 
