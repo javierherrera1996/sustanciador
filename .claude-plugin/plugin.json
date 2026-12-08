@@ -1,10 +1,13 @@
 {
   "name": "sustanciador",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Skills para sustanciar en juzgados y entidades públicas de Colombia: ficha de expediente, control de admisión, fallo de tutela, derecho de petición, verificación de citas y cálculo de términos. Se integra con Croma y Google Sheets.",
   "author": {
     "name": "Javier Herrera"
   },
+  "homepage": "https://github.com/javierherrera1996/sustanciador",
+  "repository": "https://github.com/javierherrera1996/sustanciador",
+  "license": "MIT",
   "keywords": [
     "colombia",
     "juzgados",

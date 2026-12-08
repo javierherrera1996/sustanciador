@@ -26,7 +26,7 @@ Claude Code usa los mismos conectores de la cuenta de Claude.ai.
 **Google Sheets**
 1. Conectar Google (Drive o Sheets) en *Configuración > Conectores*, con
    permiso para editar hojas.
-2. Importar `plantillas/tablero-del-despacho.xlsx` en Google Drive
+2. Descargar `tablero-del-despacho.xlsx` de la [última versión](https://github.com/javierherrera1996/sustanciador/releases/latest) e importarlo en Google Drive
    (*Nuevo > Subir archivo* y luego *Abrir con Hojas de cálculo de Google*), o
    hacer una copia del tablero de ejemplo.
 3. Pegar el enlace de la hoja en la sección "Criterios del despacho" de

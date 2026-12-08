@@ -1,4 +1,6 @@
-"""Genera plantillas/tablero-del-despacho.xlsx, para importar en Google Sheets.
+"""Genera dist/tablero-del-despacho.xlsx, para importar en Google Sheets.
+
+El .xlsx no se guarda en el repositorio: se publica en cada versión de GitHub.
 
 Uso: uv run --with openpyxl python scripts/crear_plantilla.py
 """
@@ -9,7 +11,7 @@ from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
-SALIDA = Path(__file__).resolve().parent.parent / "plantillas" / "tablero-del-despacho.xlsx"
+SALIDA = Path(__file__).resolve().parent.parent / "dist" / "tablero-del-despacho.xlsx"
 FILAS = 1000
 
 TERMINOS = [

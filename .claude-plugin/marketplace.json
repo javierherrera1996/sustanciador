@@ -3,12 +3,15 @@
   "owner": {
     "name": "Javier Herrera"
   },
+  "metadata": {
+    "description": "Skills de Claude para juzgados y entidades públicas de Colombia."
+  },
   "plugins": [
     {
       "name": "sustanciador",
       "source": "./",
       "description": "Skills para sustanciar en juzgados y entidades públicas de Colombia: ficha de expediente, control de admisión, fallo de tutela, derecho de petición, verificación de citas y cálculo de términos. Se integra con Croma y Google Sheets.",
-      "version": "0.2.0"
+      "version": "0.2.1"
     }
   ]
 }

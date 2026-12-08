@@ -169,6 +169,27 @@ llena con el método del taller: entrevista (cuándo inadmite y cuándo deja pas
 un defecto, qué devuelve siempre el superior, qué nunca debe hacer el
 sustanciador sin consultar), redacción, prueba cruzada e iteración.
 
+## Qué hace con tus datos
+
+Sustanciador son instrucciones de texto y un programa pequeño. No tiene
+servidor propio, no guarda nada y no envía datos por su cuenta.
+
+- **Lo que adjuntas** (expedientes, demandas, peticiones) se procesa dentro de
+  tu conversación con Claude, con las reglas de tu cuenta.
+- **`calculo-de-terminos`** ejecuta `scripts/terminos.py` en el entorno de
+  código de Claude. Solo usa las fechas que le das (o un CSV de tu tablero) y no
+  se conecta a internet.
+- **Croma**, solo si tú lo conectaste: las skills le envían consultas a
+  `https://api.croma.run/mcp` con números de radicado, NIT, números de
+  sentencia, nombres de normas, números de tarjeta profesional, el nombre de la
+  entidad o el texto de una cita que hay que verificar. Las consultas por cédula
+  de una persona solo se hacen si las pides expresamente.
+- **Google Sheets**, solo si tú lo conectaste: las skills leen la hoja del
+  tablero que indiques y le agregan filas o llenan celdas vacías. Nunca borran ni
+  reescriben filas.
+
+Sin conectores, nada sale de tu conversación con Claude.
+
 ## Uso responsable
 
 - Usar cuenta propia o institucional, nunca una compartida.
@@ -217,3 +238,8 @@ Falta:
 - Clasificación de notificaciones y alertas de vencimiento.
 - Conector con la Rama Judicial (consulta por radicado) desde el backend de dottz.
 - Búsqueda en relatorías oficiales y en el SIDN.
+
+## Licencia
+
+[MIT](LICENSE). Úsalo, adáptalo a tu despacho y compártelo; las normas citadas
+siguen siendo responsabilidad de quien firma.
