@@ -36,11 +36,13 @@ aprueban, cualquier persona lo instala con un botón desde Claude.
 | Pregunta | Respuesta |
 |----------|-----------|
 | ¿Lee o guarda datos personales? | Lee los que el usuario adjunta en su conversación (expedientes, demandas, peticiones), que pueden incluir datos personales. No guarda nada: no tiene servidor ni almacenamiento propio. |
-| ¿Envía datos a servicios distintos de sus conectores declarados? | No por su cuenta. Si el usuario conectó Croma o Google Sheets en su cuenta, las skills los consultan como se explica en "Qué hace con tus datos" del README. |
+| ¿Envía datos a servicios distintos de sus conectores declarados? | Su único conector declarado es Croma (`https://api.croma.run/mcp`). Además, si el usuario conectó Google Sheets en su propia cuenta de Claude, las skills leen y escriben la hoja del tablero que él indique. Detalle en PRIVACIDAD.md. |
 | ¿Cuánto tiempo conserva los datos? | No conserva datos. |
 | ¿Está dirigido a menores de 18 años? | No. Es para servidores judiciales, funcionarios públicos y abogados. |
 
-## Pendiente de decidir
+## Croma
 
-- Si se declara Croma dentro del plugin (archivo `.mcp.json`) para que quede
-  agregado al instalarlo. Hoy cada usuario lo conecta por su cuenta.
+El plugin declara Croma en `.mcp.json`. Al instalarlo en la app de escritorio o
+en Claude Code queda agregado y cada usuario inicia sesión con su cuenta de
+Croma. Los `.zip` sueltos para Claude en el navegador no traen conectores: ahí se
+agrega con el enlace del paso 5 del README.

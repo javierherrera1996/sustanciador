@@ -171,16 +171,20 @@ sustanciador sin consultar), redacción, prueba cruzada e iteración.
 
 ## Qué hace con tus datos
 
-Sustanciador son instrucciones de texto y un programa pequeño. No tiene
-servidor propio, no guarda nada y no envía datos por su cuenta.
+Sustanciador son instrucciones de texto, un programa pequeño y la declaración
+del conector Croma. No tiene servidor propio y no guarda nada. Detalle completo
+en la [política de privacidad](PRIVACIDAD.md).
 
 - **Lo que adjuntas** (expedientes, demandas, peticiones) se procesa dentro de
   tu conversación con Claude, con las reglas de tu cuenta.
 - **`calculo-de-terminos`** ejecuta `scripts/terminos.py` en el entorno de
   código de Claude. Solo usa las fechas que le das (o un CSV de tu tablero) y no
   se conecta a internet.
-- **Croma**, solo si tú lo conectaste: las skills le envían consultas a
-  `https://api.croma.run/mcp` con números de radicado, NIT, números de
+- **Croma**: el plugin lo declara, así que en la app de escritorio y en Claude
+  Code queda agregado al instalarlo; en el navegador se agrega con el enlace del
+  paso 5. Funciona solo cuando inicias sesión con tu cuenta de Croma (tiene plan
+  gratuito; las consultas gastan créditos de esa cuenta). Las skills le envían
+  consultas a `https://api.croma.run/mcp` con números de radicado, NIT, números de
   sentencia, nombres de normas, números de tarjeta profesional, el nombre de la
   entidad o el texto de una cita que hay que verificar. Las consultas por cédula
   de una persona solo se hacen si las pides expresamente.
@@ -188,7 +192,7 @@ servidor propio, no guarda nada y no envía datos por su cuenta.
   tablero que indiques y le agregan filas o llenan celdas vacías. Nunca borran ni
   reescriben filas.
 
-Sin conectores, nada sale de tu conversación con Claude.
+Si no inicias sesión en Croma ni conectas Google, nada sale de tu conversación con Claude.
 
 ## Uso responsable
 

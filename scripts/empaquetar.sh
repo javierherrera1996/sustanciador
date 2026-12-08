@@ -10,6 +10,6 @@ for dir in skills/*/; do
   (cd skills && zip -qr "../dist/${name}.zip" "$name" -x '*/__pycache__/*' '*/test_*.py' '*.DS_Store')
 done
 uv run -q --with openpyxl python scripts/crear_plantilla.py >/dev/null
-zip -qr dist/sustanciador.plugin .claude-plugin skills README.md CONECTORES.md LICENSE -x '*/__pycache__/*' '*.DS_Store' '*/test_*.py'
+zip -qr dist/sustanciador.plugin .claude-plugin .mcp.json skills README.md CONECTORES.md PRIVACIDAD.md LICENSE -x '*/__pycache__/*' '*.DS_Store' '*/test_*.py'
 cp evals/casos/S1-expediente-altamira.md dist/
 ls -1 dist
