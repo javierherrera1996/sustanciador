@@ -1,0 +1,20 @@
+{
+  "name": "sustanciador",
+  "version": "0.2.0",
+  "description": "Skills para sustanciar en juzgados y entidades públicas de Colombia: ficha de expediente, control de admisión, fallo de tutela, derecho de petición, verificación de citas y cálculo de términos. Se integra con Croma y Google Sheets.",
+  "author": {
+    "name": "Javier Herrera"
+  },
+  "keywords": [
+    "colombia",
+    "juzgados",
+    "sustanciacion",
+    "tutela",
+    "derecho-de-peticion",
+    "cgp",
+    "terminos",
+    "croma",
+    "google-sheets",
+    "citas"
+  ]
+}
