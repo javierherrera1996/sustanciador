@@ -4,240 +4,427 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Piloto Sustanciador: paso a paso</title>
-<meta name="claude:search" content="Guía paso a paso para instalar Sustanciador, seis skills de Claude para juzgados y entidades públicas de Colombia, y formulario del piloto. Cada participante se inscribe, sigue los pasos con botones que abren cada pantalla, marca su avance y deja una evaluación por skill. Lista vertical de pasos numerados sobre un encabezado color manila.">
+<meta name="claude:search" content="Guía paso a paso para instalar Sustanciador, seis skills de Claude para juzgados y entidades públicas de Colombia, con la inscripción y la evaluación del piloto. Siete pasos con casillas para marcar el avance: inscripción, creación de archivos, el plugin, la prueba, Croma, el tablero en Google Sheets y la evaluación. Se ve como una línea de estaciones sobre una banda azul tinta, con un sello rojo que avanza y un dibujo de cada pantalla junto a cada paso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
-/* VOICE: formal, claro y paciente: una guía para abogados que nunca han instalado nada
-   IDEA: la lista de chequeo de un trámite, con folios numerados que se van marcando
-   PICTURE: la escalera de pasos numerados con su riel; cada paso hecho se llena de azul
-   COLOUR and TYPE: blanco y tinta, banda manila, azul tinta para acciones y pasos hechos, rojo sello; Libre Franklin + Source Sans 3
-   LAYOUT: banda manila con título y avance; columna de pasos; ayuda plegable; panel del dueño */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#121316);--ink:light-dark(#17191e,#ecebe6);--muted:light-dark(#555963,#a9a8a2);
---folder:light-dark(#f0e1b2,#2e2a1d);
---paper:light-dark(#fffdf7,#23242a);--card:light-dark(#f6f5f1,#1b1c21);--line:light-dark(#dedbd2,#30313a);
---blue:light-dark(#22468a,#93b4ee);--blue-ink:light-dark(#ffffff,#0e1a33);--red:light-dark(#b3261e,#ff8d82)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE formal y paciente: un colega del despacho que te acompaña a instalarlo
+   IDEA la ruta de un expediente: siete estaciones, de la inscripción a la evaluación firmada
+   PICTURE la línea dibujada grande en la banda azul tinta, un sello rojo detenido en tu próxima estación; cada paso con el dibujo de su pantalla
+   COLOUR campo azul tinta #13284d, línea manila #f0d98a, sello rojo #d2412f, fondo blanco y paneles manila claro
+   TYPE Libre Franklin 800 + Source Sans 3
+   LAYOUT título arriba y lo que necesitas a la derecha, la línea a todo el ancho; pasos en una columna, texto a la izquierda y dibujo a la derecha, formularios a todo el ancho; en celular todo se apila y la línea se vuelve vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1218);--ink:light-dark(#151a24,#e9ebf0);--muted:light-dark(#525b6b,#a3abba);--line:light-dark(#dfe2e8,#283041);--soft:light-dark(#f7f1e1,#171c26);--card:light-dark(#ffffff,#1c2230);--blue:light-dark(#1f4690,#8fb3f0);--on-blue:light-dark(#ffffff,#0d1a33);--red:light-dark(#b3261e,#ff8d82);--deep:light-dark(#13284d,#0b1730);--on:#e8edf7;--sub:#c3cfe6;--manila:#f0d98a;--seal:#d2412f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .45em}
-h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(21px,2.4vw,26px)}h3{font-size:18px}
-a{color:var(--blue)}p{margin:0 0 .8em}
-.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}.col{max-width:780px;margin:0 auto}
-.hero{background:var(--folder)}
-.small{font-size:15px;color:var(--muted)}
-.chip{display:inline-block;padding:7px 13px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-weight:600;font-size:15px}
-.meter{height:12px;background:var(--paper);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 8px}
-.meter i{display:block;height:100%;background:var(--blue);width:0;transition:width .4s}
-@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
-.pasos{list-style:none;margin:0;padding:0}
-.paso{position:relative;padding:0 0 36px 66px}
-.paso::before{content:"";position:absolute;left:21px;top:48px;bottom:6px;width:2px;background:var(--line)}
-.paso:last-child::before{display:none}
-.num{position:absolute;left:0;top:-4px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 18px "Libre Franklin",sans-serif;background:var(--paper);border:2px solid var(--line)}
-.paso.opc .num{border-style:dashed}
-.paso.hecho .num{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
-.paso.hecho>h2{color:var(--muted)}
-.tag{font:600 13px "Source Sans 3",sans-serif;color:var(--muted);margin-left:6px;vertical-align:middle}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:var(--blue-ink);font:600 16px "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--blue)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 [hidden]{display:none!important}
-.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
-.dl a.bajado::after{content:"✓";font-weight:700}
-.ruta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
-.ruta b{padding:5px 11px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
-.ruta span{color:var(--muted)}
-.nota{padding:12px 14px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:15px;margin:10px 0}
-.check{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:12px;min-height:44px}
-.checks{display:flex;flex-wrap:wrap;gap:8px}
-.checks label{font-weight:400;display:flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);margin:0;min-height:44px}
-input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Franklin",system-ui,sans-serif;text-wrap:balance}
+h3{font-size:19px;margin:24px 0 8px}
+a{color:var(--blue)}
+p{margin:0 0 .8em}
+code{overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:0 auto}
+.hero{background:var(--deep);color:var(--on)}
+.brand{display:flex;align-items:center;gap:10px;font:800 16px "Libre Franklin",sans-serif;letter-spacing:.02em}
+.brand span:last-child{font:600 15px "Source Sans 3",sans-serif;color:var(--sub);letter-spacing:0}
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#1f4690;font-weight:800;flex:none}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-top:22px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;color:#fff}
+.lead{margin:0;max-width:60ch;color:var(--sub);font-size:18px}
+.needs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.needs li{display:flex;gap:10px;align-items:baseline;color:var(--sub)}
+.needs li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--manila);transform:translateY(-1px)}
+.needs b{color:#fff}
+.fig{position:relative;min-height:240px;margin-top:clamp(18px,3vw,30px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:"Source Sans 3",system-ui,sans-serif}
+.st{cursor:pointer;outline:none}
+.st:focus-visible circle.ring{stroke:#fff;stroke-width:5}
+#seal{transition:transform .8s cubic-bezier(.45,0,.2,1)}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+.prog{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:14px 0 0;color:var(--sub)}
+.prog b{color:#fff;font-size:18px}
+.chip{font-size:15px;font-weight:600;color:var(--on);border:1px solid #3d5486;border-radius:999px;padding:6px 14px}
+.step{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(26px,4vw,44px);border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.full{grid-column:1/-1}
+.head{display:flex;gap:14px;align-items:center}
+.n{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:3px solid var(--blue);color:var(--blue);font:800 18px "Libre Franklin",sans-serif;transition:background .3s,color .3s}
+.step.opc .n{border-style:dashed}
+.step.ok .n{background:var(--blue);color:var(--on-blue);border-style:solid}
+h2{font-size:clamp(23px,2.6vw,30px);line-height:1.1;letter-spacing:-.01em;margin:0}
+.tag{font:600 15px "Source Sans 3",sans-serif;color:var(--muted);margin-left:4px;letter-spacing:0}
+.time{margin:6px 0 12px 56px;color:var(--muted);font-size:15px}
+.txt p{max-width:62ch}
+.path{font-weight:700}
+.path i{font-style:normal;color:var(--muted);padding:0 2px}
+.muted{color:var(--muted);font-size:15.5px}
+.copy{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0;max-width:560px;background:var(--soft)}
+.copy code{flex:1;padding:11px 14px;font:15px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.copy.prosa code{font:16px/1.45 "Source Sans 3",sans-serif}
+.copy button{flex:none;padding:0 16px;background:var(--blue);color:var(--on-blue);border:0;font:700 15px "Source Sans 3",sans-serif;cursor:pointer;min-height:44px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--blue);color:var(--blue);background:none;text-decoration:none;margin:6px 6px 6px 0;font:700 15.5px "Source Sans 3",sans-serif;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.solid{background:var(--blue);color:var(--on-blue)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.done{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:8px 16px 8px 12px;border-radius:999px;background:var(--soft);font-weight:700;cursor:pointer;min-height:44px}
+.done input{width:22px;height:22px;accent-color:var(--blue);margin:0}
+.step.ok .done{background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.tab{font:700 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;margin:8px 0}
+.dl .btn{margin:0;justify-content:center}
+.dl a.bajado::after{content:" ✓"}
+.nota{padding:12px 14px;border-radius:10px;background:var(--soft);font-size:15.5px;margin:10px 0}
+.art{margin:0;background:var(--soft);border-radius:22px;padding:clamp(16px,3vw,28px)}
+.art figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mock small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+.mh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.mr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line)}
+.mr:first-child{border-top:0}
+.mr>span{display:flex;align-items:center;gap:10px;font-weight:700}
+.ic{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:#fff;font:800 15px "Libre Franklin",sans-serif;font-style:normal}
+.pill{font-style:normal;font-size:14px;font-weight:700;padding:3px 11px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.pill.go{background:var(--blue);color:var(--on-blue)}
+.sw{flex:none;width:52px;height:30px;border-radius:999px;background:var(--blue);position:relative}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:var(--card)}
+.field{display:flex;gap:8px;margin-top:8px}
+.field div{flex:1;border:2px solid var(--blue);border-radius:10px;padding:9px 12px;font:15px ui-monospace,"SF Mono",Menlo,monospace;overflow-wrap:anywhere}
+.field b{display:grid;place-items:center;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:15px}
+.plug{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.plug .logo{background:#1f4690;color:#fff;width:40px;height:40px}
+.plug div{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:14px;padding:4px 11px;border-radius:999px;border:1px solid var(--line)}
+.mtabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:4px 0 6px;font-size:15px;color:var(--muted)}
+.mtabs b{color:var(--ink);border-bottom:3px solid var(--blue);padding-bottom:6px}
+.chat{display:grid;gap:10px}
+.me{justify-self:end;max-width:88%;background:var(--blue);color:var(--on-blue);padding:9px 14px;border-radius:16px 16px 4px 16px;font-size:15.5px}
+.bot{justify-self:start;max-width:94%;background:var(--card);border:1px solid var(--line);padding:10px 14px;border-radius:16px 16px 16px 4px}
+.sheet table{width:100%;border-collapse:collapse;font-size:14px}
+.sheet th,.sheet td{text-align:left;padding:6px 8px;border:1px solid var(--line);white-space:nowrap}
+.sheet th{font:700 13.5px "Source Sans 3",sans-serif;background:var(--soft)}
+.sheet th.cl{background:color-mix(in srgb,var(--blue) 18%,transparent)}
+.al{font-weight:700;color:#2b1d12}
+.al.v{background:#f4c7c3}.al.h{background:#fce8b2}.al.y{background:#fff2cc}
+.big{font:800 26px "Libre Franklin",sans-serif;white-space:nowrap}
 form{display:grid;gap:14px;margin-top:8px}
-label{font-weight:600;display:block;margin-bottom:6px}
-input[type=text],input[type=email],input[type=date],select,textarea{width:100%;font:16px "Source Sans 3",sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);min-height:44px}
+form label{font-weight:600;display:block;margin-bottom:6px}
+input[type=text],input[type=email],input[type=date],select,textarea{width:100%;font:16px "Source Sans 3",sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
 textarea{min-height:84px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:none;accent-color:var(--blue)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.pledge{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{font-weight:400;display:flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:0;min-height:44px}
+.pledge{display:grid;gap:10px;padding:16px;border-radius:14px;background:var(--soft)}
 .pledge label{font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:0}
 .pledge input{margin-top:3px}
-button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:var(--blue-ink);cursor:pointer}
-button.ghost{background:transparent;color:var(--blue)}button:disabled{opacity:.5;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.msg{min-height:1.4em;font-weight:600}.msg.err{color:var(--red)}.msg.ok{color:var(--blue)}
+.acts{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.msg{font-weight:600}.msg.err{color:var(--red)}.msg.ok{color:var(--blue)}
 .lock .veil{display:none}
 body:not(.inscrito) .lock>.inner{opacity:.35;pointer-events:none;filter:grayscale(1)}
-body:not(.inscrito) .lock .veil{display:block;margin-bottom:12px;padding:12px 14px;border-radius:10px;background:var(--folder);font-weight:600}
+body:not(.inscrito) .lock .veil{display:block;margin-bottom:12px;padding:12px 16px;border-radius:12px;background:var(--soft);font-weight:700}
 .caso{border-top:1px solid var(--line);padding:12px 0}
-.caso pre{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:pre-wrap;font:15px/1.45 "Source Sans 3",sans-serif;margin:6px 0}
-details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:10px 0;background:var(--paper)}
-summary{cursor:pointer;font-weight:600;padding:11px 0}
-details[open]{padding-bottom:12px}
+.caso .muted{margin:0}
+details{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px}
+details[open]{padding-bottom:10px}
+.end{background:var(--soft)}
+.end h2{margin-bottom:14px}
+.asks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:10px;margin:0 0 32px;padding:0;list-style:none}
+.asks li{background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 16px;font-weight:700}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:16px 32px}
+.faq div{border-top:2px solid var(--line);padding-top:10px}
+.faq b{display:block;margin-bottom:4px}
+.faq p{margin:0;color:var(--muted);font-size:15.5px}
+.scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:"Libre Franklin";font-size:14px}
-.stats{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:16px}.stats b{display:block;font:700 32px "Libre Franklin"}
-#panel{display:none}body.owner #panel{display:block}#panel .col{max-width:1240px}
+#panel th,#panel td,#fb-mias th,#fb-mias td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.stats{display:flex;flex-wrap:wrap;gap:24px;margin:16px 0}.stats b{display:block;font:800 32px "Libre Franklin",sans-serif}
+#panel{display:none;border-top:1px solid var(--line)}body.owner #panel{display:block}
 footer{color:var(--muted);font-size:15px}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:16px}
-@media(max-width:600px){.two,.dl{grid-template-columns:minmax(0,1fr)}.paso{padding-left:52px}.num{width:38px;height:38px;font-size:16px}.paso::before{left:18px;top:40px}
+footer p{margin:0 0 6px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr);align-items:start}.step{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two,.dl{grid-template-columns:minmax(0,1fr)}.time{margin-left:0}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}#seal{transition:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
-<header class="band hero"><div class="col">
- <p class="small">Piloto Sustanciador v0.2 · diciembre de 2026</p>
- <h1>Instala Sustanciador paso a paso</h1>
- <p>Seis skills de Claude para juzgados y entidades públicas. Son unos 10 minutos en un computador. Sigue los pasos en orden: cada botón abre la pantalla exacta, y al terminar cada paso marcas la casilla.</p>
- <div class="meter" aria-hidden="true"><i id="bar"></i></div>
- <p style="margin:0"><b id="prog">Llevas 0 de 6 pasos.</b> <span class="chip" id="estado">Cargando…</span></p>
-</div></header>
-
-<main class="band"><div class="col">
-<ol class="pasos">
-
-<li class="paso" id="paso-1" data-p="inscripcion" data-n="1"><span class="num">1</span>
- <h2>Inscríbete y comprométete</h2>
- <p class="small">Tus datos llegan a una hoja de cálculo que solo ve Javier Herrera. No escribas aquí datos de ningún expediente.</p>
- <form id="f-reg" novalidate>
-  <div class="two">
-   <div><label for="r-nombre">Nombre completo</label><input type="text" id="r-nombre" autocomplete="name"></div>
-   <div><label for="r-correo">Correo</label><input type="email" id="r-correo" autocomplete="email"></div>
-  </div>
-  <div class="two">
-   <div><label for="r-cargo">Cargo</label><select id="r-cargo"><option value="">Elige uno</option><option>Juez o magistrado</option><option>Sustanciador u oficial mayor</option><option>Secretario de despacho</option><option>Abogado de entidad pública</option><option>Funcionario de entidad pública</option><option>Abogado litigante</option><option>Estudiante</option><option>Otro</option></select></div>
-   <div><label for="r-entidad">Dónde trabajas</label><select id="r-entidad"><option value="">Elige uno</option><option>Juzgado civil o de familia</option><option>Juzgado laboral</option><option>Juzgado penal</option><option>Juzgado o tribunal administrativo</option><option>Tribunal o alta corte</option><option>Entidad pública nacional</option><option>Entidad pública territorial</option><option>Firma o ejercicio independiente</option><option>Otro</option></select></div>
-  </div>
-  <div class="two">
-   <div><label for="r-ciudad">Ciudad</label><input type="text" id="r-ciudad" autocomplete="address-level2"></div>
-   <div><label for="r-fecha">Daré mi evaluación antes del</label><input type="date" id="r-fecha"></div>
-  </div>
-  <div><label>Skills que vas a probar (mínimo dos)</label><div class="checks" id="r-skills"></div></div>
-  <div class="pledge">
-   <label><input type="checkbox" id="r-comp"> Me comprometo a probar las skills que marqué y a enviar mi evaluación antes de la fecha indicada.</label>
-   <label><input type="checkbox" id="r-anon"> Usaré casos de práctica o expedientes anonimizados. No cargaré información real reservada, de menores, de salud o de víctimas.</label>
-   <label><input type="checkbox" id="r-datos"> Autorizo a Javier Herrera a usar estos datos solo para coordinar el piloto y contactarme sobre mi evaluación (Ley 1581 de 2012). Puedo pedir que los corrija o los borre cuando quiera.</label>
-  </div>
-  <div><button type="submit" id="r-btn">Inscribirme</button> <button type="button" class="ghost" id="r-del" hidden>Borrar mi inscripción</button> <span class="msg" id="r-msg" role="status"></span></div>
-  <div class="row" id="r-env-row" hidden><a class="btn" id="r-env" href="#">Enviar inscripción</a></div>
- </form>
-</li>
-
-<li class="paso" id="paso-2" data-p="capacidad" data-n="2"><span class="num">2</span>
- <h2>Activa la creación de archivos en Claude</h2>
- <p>Entra a claude.ai con tu cuenta (sirve también la gratuita). El botón abre la pantalla donde está el interruptor.</p>
- <div class="row"><a class="btn" href="https://claude.ai/settings/capabilities">Abrir Configuración › Capacidades</a></div>
- <p>Enciende <b>Ejecución de código y creación de archivos</b>. En inglés dice <i>Code execution and file creation</i>; en la versión nueva puede llamarse <i>Crear y editar archivos</i>. Sin esto, las skills no funcionan.</p>
- <label class="check"><input type="checkbox" data-k="capacidad"> Ya lo activé</label>
-</li>
-
-<li class="paso" id="paso-3" data-p="marketplace" data-n="3"><span class="num">3</span>
- <h2>Agrega Sustanciador a tu Claude</h2>
- <p>Sirve en claude.ai desde el navegador y en la app de escritorio, en todos los planes. No hay que descargar nada.</p>
- <div class="row"><a class="btn" href="https://claude.ai/customize">Abrir Personalizar</a></div>
- <p>Ahí haz esta ruta:</p>
- <div class="ruta" aria-label="Ruta de clics"><b>Plugins</b><span>›</span><b>Agregar</b><span>›</span><b>Agregar marketplace</b><span>›</span><b>Desde un repositorio</b></div>
- <p class="small">En inglés: Plugins › Add › Add marketplace › Add from a repository. Cuando te pida el repositorio, pega esto y confirma:</p>
- <div class="caso"><pre id="repo">javierherrera1996/sustanciador</pre>
- <div class="row"><button class="ghost" data-copy="repo">Copiar</button></div></div>
- <label class="check"><input type="checkbox" data-k="marketplace"> Ya lo agregué</label>
-</li>
-
-<li class="paso" id="paso-4" data-p="plugin" data-n="4"><span class="num">4</span>
- <h2>Instala el plugin</h2>
- <p>En esa misma pantalla de Plugins abre <b>Descubrir</b> (<i>Discover</i>), elige <b>sustanciador</b> y toca <b>Agregar</b> (<i>Add</i>). Con eso quedan instaladas las seis skills.</p>
- <label class="check"><input type="checkbox" data-k="plugin"> Ya lo instalé</label>
- <p class="small" style="margin-top:10px">Si tu cuenta es de tu entidad o universidad (plan Team o Enterprise) y no ves Plugins o no te deja agregar el marketplace, el administrador puede tenerlo restringido: pídele que lo habilite o usa la opción de abajo.</p>
- <details><summary>¿No te aparece la opción? Instala las skills una por una</summary>
-  <p>Toca cada botón. Los archivos quedan en tu carpeta de Descargas. <b>No los descomprimas.</b></p>
-  <div class="dl" id="dl"></div>
-  <p class="nota"><b>En Mac con Safari</b> el archivo puede abrirse solo y verás una carpeta en vez del .zip. Haz clic derecho sobre la carpeta › <b>Comprimir</b> y usa el .zip que aparece al lado.</p>
-  <div class="row"><a class="btn" href="https://claude.ai/customize/skills">Abrir Personalizar › Skills</a></div>
-  <p>Para cada archivo haz esta ruta:</p>
-  <div class="ruta" aria-label="Ruta de clics"><b>+</b><span>›</span><b>Crear skill</b><span>›</span><b>Subir una skill</b><span>›</span><b>elige el .zip</b></div>
-  <p class="small">En inglés: + › Create skill › Upload a skill. Marca cada una al subirla:</p>
-  <div class="checks" id="sub"></div>
- </details>
-</li>
-
-<li class="paso" id="paso-5" data-p="prueba" data-n="5"><span class="num">5</span>
- <h2>Comprueba que funciona</h2>
- <p>Abre una conversación nueva en Claude y pega esta pregunta. No hace falta nombrar la skill: Claude la usa sola.</p>
- <div class="caso"><pre id="q-prueba">Notificaron personalmente el auto admisorio de un verbal el 19 de agosto de 2026. El traslado es de 20 días. ¿Hasta cuándo hay para contestar?</pre>
- <div class="row"><button class="ghost" data-copy="q-prueba">Copiar pregunta</button> <a class="btn" href="https://claude.ai/new">Abrir conversación nueva</a></div></div>
- <p>Debe responder <b>miércoles 16 de septiembre de 2026</b> y decir que lo calculó con un programa.</p>
- <label class="check"><input type="checkbox" data-k="prueba"> Respondió bien</label>
-</li>
-
-<li class="paso opc" id="paso-6" data-p="croma" data-n="6"><span class="num">6</span>
- <h2>Conecta Croma <span class="tag">opcional</span></h2>
- <p>Con Croma, Claude consulta las relatorías, las normas y los registros públicos oficiales en vez de dejar <code>[VERIFICAR]</code>. La skill de verificar citas lo necesita.</p>
- <div class="row"><a class="btn" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Croma%20%7C%20The%20API%20for%20government%20data&amp;connectorUrl=https%3A%2F%2Fapi.croma.run%2Fmcp">Agregar Croma a mi Claude</a></div>
- <p>El plugin trae Croma, pero hay que conectarlo: en <b>Personalizar › Plugins › sustanciador</b>, pestaña <b>Conectores</b>, toca <b>Conectar</b>. Si instalaste las skills una por una, usa el botón: pulsa <b>Agregar</b> (<i>Add</i>). Claude te lleva a Croma, donde creas tu cuenta (tiene plan gratuito, sin tarjeta) e inicias sesión. Si en una conversación no lo usa, revisa en el botón <b>+</b> de abajo a la izquierda › <b>Conectores</b> que esté encendido.</p>
- <label class="check"><input type="checkbox" data-k="croma"> Ya conecté Croma</label>
-</li>
-
-<li class="paso opc" id="paso-7" data-p="sheets" data-n="7"><span class="num">7</span>
- <h2>Tablero de vencimientos en Google Sheets <span class="tag">opcional</span></h2>
- <p>Descarga la plantilla, súbela a Google Drive y ábrela con Google Sheets. Luego conecta Google en Claude y pega el enlace de la hoja cuando pidas, por ejemplo, «registra este término en el tablero».</p>
- <div class="row"><a class="btn ghost" href="https://github.com/javierherrera1996/sustanciador/releases/latest/download/tablero-del-despacho.xlsx">Descargar plantilla</a> <a class="btn ghost" href="https://claude.ai/customize/connectors">Abrir Personalizar › Conectores</a></div>
- <label class="check"><input type="checkbox" data-k="sheets"> Ya tengo el tablero</label>
-</li>
-
-<li class="paso" id="paso-8" data-p="evaluacion" data-n="8"><span class="num">8</span>
- <h2>Pruébalas y deja tu evaluación</h2>
- <p>Copia estos pedidos en conversaciones nuevas. Debajo de cada uno está lo que debería pasar: si no pasa, cuéntalo en tu evaluación. Dos usan el <a href="https://github.com/javierherrera1996/sustanciador/releases/latest/download/S1-expediente-altamira.md">expediente ficticio Altamira</a>: descárgalo y adjúntalo en la conversación.</p>
- <details><summary>Ver los seis pedidos de prueba</summary><div id="casos"></div></details>
- <div class="lock" style="margin-top:16px"><div class="veil">Inscríbete en el paso 1 para dejar tu evaluación.</div><div class="inner">
-  <p id="fb-prog">Aún no hay evaluaciones.</p>
-  <form id="f-fb" novalidate>
-   <div class="two">
-    <div><label for="b-skill">Skill</label><select id="b-skill"></select></div>
-    <div><label for="b-caso">Con qué la probaste</label><select id="b-caso"><option>Pedido de prueba de esta página</option><option>Expediente real anonimizado</option><option>Otro caso inventado</option></select></div>
+<header class="hero band">
+ <div class="wrap">
+  <div class="brand"><span class="logo">S</span><span>Sustanciador</span><span>Piloto v0.2 · diciembre de 2026</span></div>
+  <div class="top">
+   <div>
+    <h1>Instala Sustanciador en 10 minutos</h1>
+    <p class="lead">Seis skills de Claude para juzgados y entidades públicas. Son siete paradas, dos opcionales, y todo pasa dentro de tu Claude: no instalas nada en el computador.</p>
    </div>
-   <div><label>¿Hizo lo que esperabas? (1 nada, 5 todo)</label><div class="checks" id="b-nota"></div></div>
-   <div class="two">
-    <div><label for="b-ahorro">¿Cuánto tiempo te ahorró?</label><select id="b-ahorro"><option>Nada</option><option>Menos de 15 minutos</option><option>De 15 a 60 minutos</option><option>Más de una hora</option></select></div>
-    <div><label for="b-seguir">¿La seguirías usando?</label><select id="b-seguir"><option>Sí</option><option>Tal vez</option><option>No</option></select></div>
+   <ul class="needs" aria-label="Lo que necesitas">
+    <li><span><b>Una cuenta de Claude.</b> Sirve cualquier plan, también el gratuito.</span></li>
+    <li><span><b>Un computador</b> y unos 10 minutos para instalar.</span></li>
+    <li><span><b>Casos de práctica o anonimizados.</b> Nunca información reservada.</span></li>
+   </ul>
+  </div>
+  <div class="fig" id="route"><svg id="routeSvg" role="img" aria-label="Tu recorrido: siete pasos, de la inscripción a la evaluación"></svg></div>
+  <p class="prog"><span><b id="cuenta">0 de 5</b> pasos listos</span><span id="sigue"></span><span class="chip" id="estado">Cargando…</span></p>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+
+  <section class="step" id="paso-1">
+   <div class="txt">
+    <div class="head"><span class="n">1</span><h2>Inscríbete y comprométete</h2></div>
+    <p class="time">2 min</p>
+    <p>Marca las skills que vas a probar y la fecha en que darás tu evaluación. Al tocar <b>Inscribirme</b> aparece el botón <b>Enviar inscripción</b>: tócalo y Google te confirma que llegó.</p>
+    <p class="muted">Tus datos llegan a una hoja de cálculo que solo ve Javier Herrera. No escribas aquí datos de ningún expediente.</p>
    </div>
-   <div><label for="b-error">¿Inventó algo, se equivocó o se saltó un paso? Cuéntalo con detalle</label><textarea id="b-error"></textarea></div>
-   <div><label for="b-cambio">¿Qué le cambiarías o qué le falta?</label><textarea id="b-cambio"></textarea></div>
-   <div><button type="submit" id="b-btn">Preparar evaluación</button> <span class="msg" id="b-msg" role="status"></span></div>
-   <div class="row" id="b-env-row" hidden><a class="btn" id="b-env" href="#">Enviar evaluación</a></div>
-  </form>
-  <div id="fb-mias" style="margin-top:16px"></div>
- </div></div>
-</li>
-</ol>
+   <figure class="art">
+    <div class="mock">
+     <div class="mh"><i class="ic" style="background:#188038">S</i><div><b>Hoja del piloto</b><small>Inscripciones y evaluaciones</small></div></div>
+     <div class="sheet scroll"><table>
+      <tr><th>tipo</th><th>nombre</th><th>skills</th><th>plazo</th></tr>
+      <tr><td>Inscripción</td><td>Ana Gómez</td><td>Términos, Petición</td><td>22 dic.</td></tr>
+      <tr><td>Evaluación</td><td>Ana Gómez</td><td>Términos</td><td>4 de 5</td></tr>
+     </table></div>
+    </div>
+    <figcaption>Así llegan tus respuestas a la hoja (ejemplo).</figcaption>
+   </figure>
+   <div class="full">
+    <form id="f-reg" novalidate>
+     <div class="two">
+      <div><label for="r-nombre">Nombre completo</label><input type="text" id="r-nombre" autocomplete="name"></div>
+      <div><label for="r-correo">Correo</label><input type="email" id="r-correo" autocomplete="email"></div>
+     </div>
+     <div class="two">
+      <div><label for="r-cargo">Cargo</label><select id="r-cargo"><option value="">Elige uno</option><option>Juez o magistrado</option><option>Sustanciador u oficial mayor</option><option>Secretario de despacho</option><option>Abogado de entidad pública</option><option>Funcionario de entidad pública</option><option>Abogado litigante</option><option>Estudiante</option><option>Otro</option></select></div>
+      <div><label for="r-entidad">Dónde trabajas</label><select id="r-entidad"><option value="">Elige uno</option><option>Juzgado civil o de familia</option><option>Juzgado laboral</option><option>Juzgado penal</option><option>Juzgado o tribunal administrativo</option><option>Tribunal o alta corte</option><option>Entidad pública nacional</option><option>Entidad pública territorial</option><option>Firma o ejercicio independiente</option><option>Otro</option></select></div>
+     </div>
+     <div class="two">
+      <div><label for="r-ciudad">Ciudad</label><input type="text" id="r-ciudad" autocomplete="address-level2"></div>
+      <div><label for="r-fecha">Daré mi evaluación antes del</label><input type="date" id="r-fecha"></div>
+     </div>
+     <div><label>Skills que vas a probar (mínimo dos)</label><div class="checks" id="r-skills"></div></div>
+     <div class="pledge">
+      <label><input type="checkbox" id="r-comp"> Me comprometo a probar las skills que marqué y a enviar mi evaluación antes de la fecha indicada.</label>
+      <label><input type="checkbox" id="r-anon"> Usaré casos de práctica o expedientes anonimizados. No cargaré información real reservada, de menores, de salud o de víctimas.</label>
+      <label><input type="checkbox" id="r-datos"> Autorizo a Javier Herrera a usar estos datos solo para coordinar el piloto y contactarme sobre mi evaluación (Ley 1581 de 2012). Puedo pedir que los corrija o los borre cuando quiera.</label>
+     </div>
+     <div class="acts"><button type="submit" class="btn solid" id="r-btn">Inscribirme</button><button type="button" class="btn" id="r-del" hidden>Borrar mi inscripción</button><span class="msg" id="r-msg" role="status"></span></div>
+     <div class="acts" id="r-env-row" hidden><a class="btn solid" id="r-env" href="#" target="_blank" rel="noopener">Enviar inscripción ↗</a></div>
+    </form>
+   </div>
+  </section>
 
-<details><summary>¿Algo no funcionó?</summary>
- <table class="stack"><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody>
-  <tr><td>No aparece Plugins o no deja agregar el marketplace</td><td>Revisa el paso 2. Si la cuenta es de tu entidad, pídele al administrador que lo habilite, o instala las skills una por una (paso 4).</td></tr>
-  <tr><td>Al subir, dice que el archivo no sirve</td><td>Sube el .zip tal como se descargó. Si se convirtió en carpeta, comprímela (nota de Safari en el paso 4).</td></tr>
-  <tr><td>Claude no usa la skill</td><td>Revisa en Personalizar › Plugins que sustanciador esté activo (o en Personalizar › Skills, si las subiste sueltas) y abre una conversación nueva.</td></tr>
-  <tr><td>Croma no responde</td><td>Botón + › Conectores: que esté encendido. Si pide iniciar sesión, hazlo de nuevo.</td></tr>
-  <tr><td>Nada de lo anterior</td><td>Cuéntalo en tu evaluación con el detalle de lo que viste, o escríbele a Javier.</td></tr>
- </tbody></table>
-</details>
-<p class="small">Todo el material está también en <a href="https://github.com/javierherrera1996/sustanciador">github.com/javierherrera1996/sustanciador</a>. Los nombres de los menús pueden cambiar un poco según tu versión de Claude.</p>
-</div></main>
+  <section class="step" id="paso-2">
+   <div class="txt">
+    <div class="head"><span class="n">2</span><h2>Activa la creación de archivos</h2></div>
+    <p class="time">30 s</p>
+    <p class="path">Configuración <i>→</i> Capacidades</p>
+    <p>Enciende <b>Ejecución de código y creación de archivos</b>. En inglés dice <i>Code execution and file creation</i>; en la versión nueva puede llamarse <i>Crear y editar archivos</i>. Sin esto, las skills no funcionan.</p>
+    <a class="btn" href="https://claude.ai/settings/capabilities" target="_blank" rel="noopener">Abrir Capacidades ↗</a><br>
+    <label class="done"><input type="checkbox" data-k="capacidad"> Ya lo activé</label>
+   </div>
+   <figure class="art">
+    <div class="mock">
+     <div class="mr"><span>Ejecución de código y creación de archivos</span><i class="sw" aria-label="Encendido"></i></div>
+    </div>
+    <figcaption>Tiene que quedar encendido.</figcaption>
+   </figure>
+  </section>
 
-<section id="panel" class="band" style="border-top:1px solid var(--line)"><div class="col">
+  <section class="step" id="paso-3">
+   <div class="txt">
+    <div class="head"><span class="n">3</span><h2>Instala el plugin</h2></div>
+    <p class="time">1 min</p>
+    <div class="tabs" role="tablist" aria-label="Cómo instalarlo">
+     <button class="tab" role="tab" id="tab-web" aria-controls="p-web" aria-selected="true" type="button">Claude web o app</button>
+     <button class="tab" role="tab" id="tab-code" aria-controls="p-code" aria-selected="false" tabindex="-1" type="button">Claude Code</button>
+     <button class="tab" role="tab" id="tab-zip" aria-controls="p-zip" aria-selected="false" tabindex="-1" type="button">Skills sueltas</button>
+    </div>
+    <div role="tabpanel" id="p-web" aria-labelledby="tab-web">
+     <p class="path">Personalizar <i>→</i> Plugins <i>→</i> Agregar <i>→</i> Agregar marketplace <i>→</i> Desde un repositorio</p>
+     <p>Pega esto y confirma:</p>
+     <div class="copy"><code id="repo">javierherrera1996/sustanciador</code><button type="button" data-copy="repo">Copiar</button></div>
+     <p>Luego abre <b>Descubrir</b>, elige <b>sustanciador</b> y toca <b>Agregar</b>. Con eso quedan instaladas las seis skills.</p>
+     <a class="btn" href="https://claude.ai/customize" target="_blank" rel="noopener">Abrir Personalizar ↗</a>
+     <p class="muted">En inglés: Plugins › Add › Add marketplace › Add from a repository, y después Discover. Si tu cuenta es de tu entidad o universidad (Team o Enterprise) y no ves Plugins, el administrador puede tenerlo restringido: pídele que lo habilite o usa «Skills sueltas».</p>
+    </div>
+    <div role="tabpanel" id="p-code" aria-labelledby="tab-code" hidden>
+     <p>En una sesión de Claude Code, una línea a la vez:</p>
+     <div class="copy"><code id="c-cc1">/plugin marketplace add javierherrera1996/sustanciador</code><button type="button" data-copy="c-cc1">Copiar</button></div>
+     <div class="copy"><code id="c-cc2">/plugin install sustanciador@sustanciador</code><button type="button" data-copy="c-cc2">Copiar</button></div>
+    </div>
+    <div role="tabpanel" id="p-zip" aria-labelledby="tab-zip" hidden>
+     <p>Descarga las seis. Quedan en tu carpeta de Descargas: <b>no las descomprimas</b>.</p>
+     <div class="dl" id="dl"></div>
+     <p class="nota"><b>En Mac con Safari</b> el archivo puede abrirse solo y verás una carpeta en vez del .zip. Haz clic derecho sobre la carpeta › <b>Comprimir</b> y usa el .zip que aparece al lado.</p>
+     <p class="path">Personalizar <i>→</i> Skills <i>→</i> + <i>→</i> Crear skill <i>→</i> Subir una skill</p>
+     <a class="btn" href="https://claude.ai/customize/skills" target="_blank" rel="noopener">Abrir Skills ↗</a>
+     <p class="muted">En inglés: + › Create skill › Upload a skill. Así no se actualizan solas. Marca cada una al subirla:</p>
+     <div class="checks" id="sub"></div>
+    </div>
+    <label class="done"><input type="checkbox" data-k="plugin"> Ya lo instalé</label>
+   </div>
+   <figure class="art">
+    <div class="mock">
+     <b>Agregar marketplace</b>
+     <div class="field"><div>javierherrera1996/sustanciador</div><b>Agregar</b></div>
+     <div class="plug"><span class="logo">S</span><div><b>sustanciador</b><small>Seis skills para juzgados y entidades públicas</small></div><em class="pill go">Agregar</em></div>
+     <div class="chips" id="chips"></div>
+    </div>
+    <figcaption>Lo que verás en Plugins, y las seis skills que trae.</figcaption>
+   </figure>
+  </section>
+
+  <section class="step" id="paso-4">
+   <div class="txt">
+    <div class="head"><span class="n">4</span><h2>Comprueba que funciona</h2></div>
+    <p class="time">1 min</p>
+    <p>Abre una conversación nueva y pega esta pregunta. No hace falta nombrar la skill: Claude la usa sola.</p>
+    <div class="copy prosa"><code id="q-prueba">Notificaron personalmente el auto admisorio de un verbal el 19 de agosto de 2026. El traslado es de 20 días. ¿Hasta cuándo hay para contestar?</code><button type="button" data-copy="q-prueba">Copiar</button></div>
+    <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir conversación nueva ↗</a>
+    <p>Debe responder <b>miércoles 16 de septiembre de 2026</b> y decir que lo calculó con un programa.</p>
+    <label class="done"><input type="checkbox" data-k="prueba"> Respondió bien</label>
+   </div>
+   <figure class="art">
+    <div class="chat">
+     <div class="me">Notificaron personalmente el auto admisorio… ¿Hasta cuándo hay para contestar?</div>
+     <div class="bot">El término para contestar vence el <b>miércoles 16 de septiembre de 2026</b>. Lo calculé con un programa, contando días hábiles desde el día siguiente a la notificación.</div>
+    </div>
+    <figcaption>Así debe responder (ejemplo).</figcaption>
+   </figure>
+  </section>
+
+  <section class="step opc" id="paso-5">
+   <div class="txt">
+    <div class="head"><span class="n">5</span><h2>Conecta Croma <span class="tag">opcional</span></h2></div>
+    <p class="time">2 min</p>
+    <p class="path">Personalizar <i>→</i> Plugins <i>→</i> sustanciador <i>→</i> Conectores</p>
+    <p>El plugin trae Croma, pero hay que conectarlo: toca <b>Conectar</b>. Claude te lleva a Croma, donde creas tu cuenta (tiene plan gratuito, sin tarjeta) e inicias sesión. Con Croma, Claude consulta las relatorías, las normas y los registros públicos oficiales en vez de dejar <code>[VERIFICAR]</code>. La skill de verificar citas lo necesita.</p>
+    <p class="muted">¿Instalaste las skills sueltas? Agrega Croma con este botón y pulsa <b>Agregar</b>. Si en una conversación no lo usa, revisa en el botón <b>+</b> › <b>Conectores</b> que esté encendido.</p>
+    <a class="btn" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Croma%20%7C%20The%20API%20for%20government%20data&amp;connectorUrl=https%3A%2F%2Fapi.croma.run%2Fmcp" target="_blank" rel="noopener">Agregar Croma (skills sueltas) ↗</a><br>
+    <label class="done"><input type="checkbox" data-k="croma"> Ya conecté Croma</label>
+   </div>
+   <figure class="art">
+    <div class="mock">
+     <div class="mh"><span class="logo" style="background:#1f4690;color:#fff;width:40px;height:40px">S</span><div><b>sustanciador</b><small>Plugin instalado</small></div></div>
+     <div class="mtabs"><span>Skills</span><b>Conectores</b></div>
+     <div class="mr"><span><i class="ic" style="background:#6b3fa0">C</i><span>Croma<small>Datos públicos de Colombia</small></span></span><em class="pill go">Conectar</em></div>
+    </div>
+    <figcaption>La pestaña Conectores del plugin.</figcaption>
+   </figure>
+  </section>
+
+  <section class="step opc" id="paso-6">
+   <div class="txt">
+    <div class="head"><span class="n">6</span><h2>Tablero de vencimientos <span class="tag">opcional</span></h2></div>
+    <p class="time">5 min</p>
+    <p>Descarga la plantilla, súbela a Google Drive y ábrela con Google Sheets. Luego conecta Google en Claude y pega el enlace de la hoja cuando pidas, por ejemplo, «registra este término en el tablero».</p>
+    <a class="btn" href="https://github.com/javierherrera1996/sustanciador/releases/latest/download/tablero-del-despacho.xlsx">Descargar plantilla</a>
+    <a class="btn" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Abrir Conectores ↗</a><br>
+    <label class="done"><input type="checkbox" data-k="sheets"> Ya tengo el tablero</label>
+   </div>
+   <figure class="art">
+    <div class="mock sheet scroll"><table>
+     <tr><th>radicado</th><th>actuacion</th><th class="cl">vence</th><th class="cl">alerta</th></tr>
+     <tr><td>2026-00123</td><td>Contestación</td><td>2026-09-16</td><td class="al y">EN 2 DÍAS</td></tr>
+     <tr><td>2026-00098</td><td>Recurso</td><td>2026-09-14</td><td class="al h">HOY</td></tr>
+     <tr><td>2026-00071</td><td>Traslado</td><td>2026-09-10</td><td class="al v">VENCIDO</td></tr>
+    </table></div>
+    <figcaption>Hoja «Terminos» de la plantilla (ejemplo). Las columnas en azul las llena Claude.</figcaption>
+   </figure>
+  </section>
+
+  <section class="step" id="paso-7">
+   <div class="txt">
+    <div class="head"><span class="n">7</span><h2>Pruébalas y deja tu evaluación</h2></div>
+    <p class="time">Hasta la fecha que elegiste</p>
+    <p>Copia estos pedidos en conversaciones nuevas. Debajo de cada uno está lo que debería pasar: si no pasa, cuéntalo en tu evaluación. Dos usan el <a href="https://github.com/javierherrera1996/sustanciador/releases/latest/download/S1-expediente-altamira.md">expediente ficticio Altamira</a>: descárgalo y adjúntalo en la conversación.</p>
+    <details><summary>Ver los seis pedidos de prueba</summary><div id="casos"></div></details>
+   </div>
+   <figure class="art">
+    <div class="mock">
+     <div class="mh"><i class="ic" style="background:#1f4690">T</i><div><b>Cálculo de términos</b><small>Evaluación · 12 de diciembre</small></div></div>
+     <div class="mr"><span>¿Hizo lo que esperabas?</span><span class="big">4 de 5</span></div>
+     <div class="mr"><span>Tiempo que te ahorró</span><em class="pill">15 a 60 min</em></div>
+     <div class="mr"><span>¿La seguirías usando?</span><em class="pill">Sí</em></div>
+    </div>
+    <figcaption>Ejemplo. Lo que más sirve es lo que falló o lo que le falta.</figcaption>
+   </figure>
+   <div class="full lock"><div class="veil">Inscríbete en el paso 1 para dejar tu evaluación.</div><div class="inner">
+    <p id="fb-prog">Aún no hay evaluaciones.</p>
+    <form id="f-fb" novalidate>
+     <div class="two">
+      <div><label for="b-skill">Skill</label><select id="b-skill"></select></div>
+      <div><label for="b-caso">Con qué la probaste</label><select id="b-caso"><option>Pedido de prueba de esta página</option><option>Expediente real anonimizado</option><option>Otro caso inventado</option></select></div>
+     </div>
+     <div><label>¿Hizo lo que esperabas? (1 nada, 5 todo)</label><div class="checks" id="b-nota"></div></div>
+     <div class="two">
+      <div><label for="b-ahorro">¿Cuánto tiempo te ahorró?</label><select id="b-ahorro"><option>Nada</option><option>Menos de 15 minutos</option><option>De 15 a 60 minutos</option><option>Más de una hora</option></select></div>
+      <div><label for="b-seguir">¿La seguirías usando?</label><select id="b-seguir"><option>Sí</option><option>Tal vez</option><option>No</option></select></div>
+     </div>
+     <div><label for="b-error">¿Inventó algo, se equivocó o se saltó un paso? Cuéntalo con detalle</label><textarea id="b-error"></textarea></div>
+     <div><label for="b-cambio">¿Qué le cambiarías o qué le falta?</label><textarea id="b-cambio"></textarea></div>
+     <div class="acts"><button type="submit" class="btn solid" id="b-btn">Preparar evaluación</button><span class="msg" id="b-msg" role="status"></span></div>
+     <div class="acts" id="b-env-row" hidden><a class="btn solid" id="b-env" href="#" target="_blank" rel="noopener">Enviar evaluación ↗</a></div>
+    </form>
+    <div id="fb-mias" style="margin-top:16px"></div>
+   </div></div>
+  </section>
+
+ </div>
+</main>
+
+<section class="band end" aria-labelledby="t-fin">
+ <div class="wrap">
+  <h2 id="t-fin">Listo. Ahora pídele lo que necesites</h2>
+  <ul class="asks">
+   <li>Hazme la ficha de este expediente</li>
+   <li>Revisa esta demanda y proyéctame el auto</li>
+   <li>Proyecta el fallo de esta tutela</li>
+   <li>Clasifica esta petición y proyecta la respuesta</li>
+   <li>Verifica las citas de este proyecto</li>
+   <li>¿Cuándo vence este término?</li>
+  </ul>
+  <h2>Si algo no sale</h2>
+  <div class="faq">
+   <div><b>No aparece Plugins o no deja agregar el marketplace</b><p>Si la cuenta es de tu entidad, pídele al administrador que lo habilite, o usa la pestaña «Skills sueltas» del paso 3.</p></div>
+   <div><b>Al subir un .zip dice que el archivo no sirve</b><p>Súbelo tal como se descargó. Si se convirtió en carpeta, comprímela (nota de Safari en el paso 3).</p></div>
+   <div><b>Claude no usa la skill</b><p>Revisa en Personalizar › Plugins que sustanciador esté activo (o en Skills, si las subiste sueltas), que la creación de archivos esté encendida (paso 2) y abre una conversación nueva.</p></div>
+   <div><b>Croma no responde</b><p>En el botón + › Conectores, que esté encendido. Si pide iniciar sesión, hazlo de nuevo.</p></div>
+   <div><b>La página de Google no dice que llegó</b><p>Vuelve a tocar «Enviar». Si sigue fallando, escríbele a Javier al 301 610 3759.</p></div>
+   <div><b>Nada de lo anterior</b><p>Cuéntalo en tu evaluación con el detalle de lo que viste, o escríbele a Javier.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="panel" class="band"><div class="wrap">
  <h2>Panel del piloto</h2>
- <p class="small">Solo lo ves tú, como dueño de la página.</p>
- <p><a class="btn" href="https://docs.google.com/spreadsheets/d/1302Mlra94bysRilA9OXmbUVKCNEroTMQ6HAz-T5Oetg/edit">Abrir la hoja de inscripciones y evaluaciones</a></p>
- <p class="small">La lista completa está en la hoja. Abajo aparecen solo quienes la página reconoció con su cuenta de Claude.</p>
+ <p class="muted">Solo lo ves tú, como dueño de la página.</p>
+ <p><a class="btn solid" href="https://docs.google.com/spreadsheets/d/1302Mlra94bysRilA9OXmbUVKCNEroTMQ6HAz-T5Oetg/edit" target="_blank" rel="noopener">Abrir la hoja de inscripciones y evaluaciones ↗</a></p>
+ <p class="muted">La lista completa está en la hoja. Abajo aparecen solo quienes la página reconoció con su cuenta de Claude.</p>
  <div class="stats" id="p-stats"></div>
  <h3>Inscritos</h3>
  <div class="scroll"><table class="stack" id="p-ins"></table></div>
- <p><button class="ghost" id="p-csv1">Copiar inscritos en CSV</button></p>
+ <p><button class="btn" id="p-csv1" type="button">Copiar inscritos en CSV</button></p>
  <h3>Evaluaciones</h3>
  <div class="scroll"><table class="stack" id="p-fb"></table></div>
- <p><button class="ghost" id="p-csv2">Copiar evaluaciones en CSV</button> <span class="msg" id="p-msg" role="status"></span></p>
+ <p class="acts"><button class="btn" id="p-csv2" type="button">Copiar evaluaciones en CSV</button><span class="msg" id="p-msg" role="status"></span></p>
 </div></section>
 
-<footer class="band"><div class="col">Sustanciador v0.2 · La IA proyecta; el juez o el funcionario decide y firma.</div></footer>
+<footer class="band"><div class="wrap">
+ <p>Todo el material está también en <a href="https://github.com/javierherrera1996/sustanciador" target="_blank" rel="noopener">github.com/javierherrera1996/sustanciador</a>. Los nombres de los menús pueden cambiar un poco según tu versión de Claude.</p>
+ <p>Sustanciador v0.2 · La IA proyecta; el juez o el funcionario decide y firma.</p>
+</div></footer>
 
 <script>
 {
@@ -256,8 +443,16 @@ const CASOS=[
  {s:"Ficha de expediente",p:"(Adjunta el expediente Altamira) Hazme la ficha de este expediente.",e:"Cabe en una página, no opina sobre el fondo y cierra con la nota de uso de IA."},
  {s:"Fallo de tutela",p:"Tutela de práctica: una persona de 67 años pide que su EPS le entregue un medicamento formulado hace 40 días; la EPS dice que está en trámite. Proyecta el fallo.",e:"Revisa la procedencia, propone órdenes con plazo de 48 horas y no cita sentencias de memoria."},
  {s:"Cálculo de términos",p:"Una consulta (Ley 1755 de 2015, 30 días) se radicó en una entidad pública el 2 de diciembre de 2026. ¿Cuándo vence la respuesta?",e:"Responde martes 19 de enero de 2027, calculado con el programa en días hábiles administrativos, sin descontar la vacancia judicial."}];
-const REQ=["inscripcion","capacidad","marketplace","plugin","prueba","evaluacion"];
-const NOMBRES={inscripcion:"inscribirte",capacidad:"activar la creación de archivos",marketplace:"agregar el marketplace",plugin:"instalar el plugin",prueba:"comprobar que funciona",evaluacion:"dejar tu evaluación"};
+const STEPS=[
+ {k:"inscripcion",n:"Inscripción",t:"2 min"},
+ {k:"capacidad",n:"Archivos",t:"30 s"},
+ {k:"plugin",n:"Plugin",t:"1 min"},
+ {k:"prueba",n:"Prueba",t:"1 min"},
+ {k:"croma",n:"Croma",t:"opcional",opc:true},
+ {k:"sheets",n:"Tablero",t:"opcional",opc:true},
+ {k:"evaluacion",n:"Evaluación",t:"hasta tu fecha"}];
+const REQ=STEPS.filter(s=>!s.opc).map(s=>s.k);
+const NOMBRES={inscripcion:"inscribirte",capacidad:"activar la creación de archivos",plugin:"instalar el plugin",prueba:"comprobar que funciona",evaluacion:"dejar tu evaluación"};
 const $=i=>document.getElementById(i);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
@@ -273,49 +468,89 @@ let pasos={};try{pasos=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){p
 const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")??d}catch(e){return d}};
 const grabar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 function modoLocal(){modo="local";reg=leer(LSR,null);fb={items:leer(LSF,{})};regOk=true;fbOk=true}
-function mostrarEnvio(fila,enlace,campos){const q=new URLSearchParams();for(const[k,v]of Object.entries(campos))if(v!=null&&v!=="")q.append("entry."+ENT[k],String(v));q.append("submit","Submit");$(enlace).href=FORM+"?"+q.toString();$(enlace).dataset.enviado="";$(fila).hidden=false}
+function mostrarEnvio(fila,enlace,campos){const q=new URLSearchParams();for(const[k,v]of Object.entries(campos))if(v!=null&&v!=="")q.append("entry."+ENT[k],String(v));q.append("submit","Submit");$(enlace).href=FORM+"?"+q.toString();$(fila).hidden=false}
 
 function hechoDe(k,r,p,items){p=p||{};items=items||{};const comp=(r&&r.skills)||[];
- return k==="inscripcion"?!!r:(k==="marketplace"||k==="plugin")?(!!p[k]||SKILLS.every(s=>p["s_"+s.id])):k==="evaluacion"?(comp.length>0&&comp.every(s=>items[s])):!!p[k]}
+ return k==="inscripcion"?!!r:k==="plugin"?(!!p.plugin||SKILLS.every(s=>p["s_"+s.id])):k==="evaluacion"?(comp.length>0&&comp.every(s=>items[s])):!!p[k]}
 const hecho=k=>hechoDe(k,reg,pasos,fb.items);
+const curIdx=()=>{const i=STEPS.findIndex(s=>!s.opc&&!hecho(s.k));return i<0?STEPS.length:i};
 
-$("dl").innerHTML=SKILLS.map(s=>`<a class="btn ghost" href="${REL}${s.id}.zip">${esc(s.nombre)}</a>`).join("");
+$("dl").innerHTML=SKILLS.map(s=>`<a class="btn" href="${REL}${s.id}.zip">${esc(s.nombre)}</a>`).join("");
 $("sub").innerHTML=SKILLS.map(s=>`<label><input type="checkbox" data-k="s_${s.id}">${esc(s.nombre)}</label>`).join("");
+$("chips").innerHTML=SKILLS.map(s=>`<span>${esc(s.nombre)}</span>`).join("");
 $("r-skills").innerHTML=SKILLS.map(s=>`<label><input type="checkbox" value="${s.id}">${esc(s.nombre)}</label>`).join("");
 $("b-skill").innerHTML=SKILLS.map(s=>`<option value="${s.id}">${esc(s.nombre)}</option>`).join("");
 $("b-nota").innerHTML=[1,2,3,4,5].map(n=>`<label><input type="radio" name="nota" value="${n}"${n===3?" checked":""}>${n}</label>`).join("");
-$("casos").innerHTML=CASOS.map((c,i)=>`<div class="caso"><b>${esc(c.s)}</b><pre id="caso${i}">${esc(c.p)}</pre><button class="ghost" data-copy="caso${i}">Copiar pedido</button><p class="small" style="margin-top:6px">Debería: ${esc(c.e)}</p></div>`).join("");
+$("casos").innerHTML=CASOS.map((c,i)=>`<div class="caso"><b>${esc(c.s)}</b><div class="copy prosa"><code id="caso${i}">${esc(c.p)}</code><button type="button" data-copy="caso${i}">Copiar</button></div><p class="muted">Debería: ${esc(c.e)}</p></div>`).join("");
 $("r-fecha").value=enDias(14);
 
 $("dl").addEventListener("click",e=>{const a=e.target.closest("a");if(a)a.classList.add("bajado")});
-document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const t=b.textContent;
- try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent="Copiado"}catch(err){b.textContent="Selecciona el texto y cópialo"}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const t=b.dataset.t||(b.dataset.t=b.textContent);
+ try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent="Copiado"}catch(err){const r=document.createRange();r.selectNodeContents($(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Cópialo"}
  setTimeout(()=>b.textContent=t,1800)});
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;pasos={...pasos,[k]:e.target.checked};guardar();render()});
+
+const tabs=[...document.querySelectorAll(".tab")];
+const elegir=t=>{for(const x of tabs){const on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;$(x.getAttribute("aria-controls")).hidden=!on}};
+tabs.forEach((t,i)=>{t.addEventListener("click",()=>elegir(t));
+ t.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];elegir(n);n.focus()}})});
 
 let escribiendo=false,pendiente=false;
 async function escribir(){if(!db||!uid||!avOk)return;if(escribiendo){pendiente=true;return}escribiendo=true;
  try{await db.doc("avance/"+uid).set({pasos,actualizado:new Date().toISOString()})}catch(e){}
  escribiendo=false;if(pendiente){pendiente=false;escribir()}}
 function guardar(){try{localStorage.setItem(LS,JSON.stringify(pasos))}catch(e){}escribir()}
-
 async function copiarA(texto,msgEl){try{await navigator.clipboard.writeText(texto);msgEl.textContent="Copiado."}catch(e){msgEl.textContent="No se pudo copiar: selecciona la tabla y cópiala a mano."}}
+
+const fig=$("route"),svg=$("routeSvg"),hero=document.querySelector(".hero");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let prev=null;
+const irA=id=>{const el=$(id);if(el)el.scrollIntoView({behavior:reduce?"auto":"smooth"})};
+function draw(){
+ const W=fig.clientWidth;if(!W)return;
+ const vert=W<680,fs=W<860?14:15.5,want=vert?"470px":"250px";
+ if(fig.style.height!==want)fig.style.height=want;
+ const H=fig.clientHeight,cur=curIdx(),total=STEPS.length+1,deep=getComputedStyle(hero).backgroundColor,pts=[];
+ for(let i=0;i<total;i++){if(vert)pts.push([24,24+i*((H-48)/(total-1))]);else{const L=54,R=W-36;pts.push([L+i*((R-L)/(total-1)),H*.56])}}
+ let o="";
+ for(let i=0;i<total-1;i++){const[x1,y1]=pts[i],[x2,y2]=pts[i+1];o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f0d98a" stroke-width="8" stroke-linecap="round" opacity="${i<cur?1:.3}"/>`}
+ pts.forEach(([x,y],i)=>{
+  const fin=i===STEPS.length,s=STEPS[i]||{},ok=fin?cur===STEPS.length:hecho(s.k),name=fin?"Listo":s.n,sub=fin?"piloto completo":s.t,r=fin?20:s.opc?13:16;
+  o+=`<g class="st" data-i="${i}" tabindex="0" role="link" aria-label="${fin?"Final":"Paso "+(i+1)+": "+name}">`;
+  o+=`<circle class="ring" cx="${x}" cy="${y}" r="${r}" fill="${ok?"#f0d98a":deep}" stroke="#f0d98a" stroke-width="4"${s.opc&&!ok?' stroke-dasharray="5 4"':""}/>`;
+  if(ok)o+=`<path d="M${x-7} ${y} l5 5 l9 -10" fill="none" stroke="#13284d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  else o+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="${s.opc?13:15}" font-weight="700" fill="#ffffff">${fin?"★":i+1}</text>`;
+  if(vert)o+=`<text x="${x+34}" y="${y+5}" font-size="16" font-weight="700" fill="#ffffff">${name}<tspan fill="#c3cfe6" font-weight="400"> · ${sub}</tspan></text>`;
+  else o+=`<text x="${x}" y="${y+44}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#ffffff">${name}</text><text x="${x}" y="${y+63}" text-anchor="middle" font-size="${fs-1}" fill="#c3cfe6">${sub}</text>`;
+  o+=`</g>`;
+ });
+ if(!vert){const[x,y]=pts[3],bw=206,bh=58,bx=Math.max(4,Math.min(W-4-bw,x-bw/2)),by=y-34-bh;
+  o+=`<g pointer-events="none"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="12" fill="#ffffff"/><path d="M${x-8} ${by+bh-1} L${x} ${by+bh+9} L${x+8} ${by+bh-1} Z" fill="#ffffff"/><text x="${bx+14}" y="${by+22}" font-size="14" fill="#525b6b">La prueba debe responder</text><text x="${bx+14}" y="${by+45}" font-size="18" font-weight="700" fill="#1f4690">16 de sept. de 2026</text></g>`}
+ const[cx,cy]=pts[cur],[px,py]=prev&&prev.vert===vert&&prev.W===W?prev.p:[cx,cy];
+ o+=`<g id="seal" style="transform:translate(${px}px,${py}px)" pointer-events="none"><circle class="pulse" r="20" fill="#d2412f"/><circle r="20" fill="#d2412f" stroke="${deep}" stroke-width="3"/><circle r="14.5" fill="none" stroke="#f3b7a6" stroke-width="1.5" stroke-dasharray="2 2.4"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#fff4e6">§</text></g>`;
+ svg.innerHTML=o;
+ const c=$("seal");c.getBoundingClientRect();c.style.transform=`translate(${cx}px,${cy}px)`;
+ prev={vert,W,p:[cx,cy]};
+ svg.querySelectorAll(".st").forEach(g=>{const i=+g.dataset.i,act=()=>irA(i>=STEPS.length?"t-fin":"paso-"+(i+1));
+  g.addEventListener("click",act);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}})});
+}
 
 function render(){
  document.body.classList.toggle("inscrito",!!reg||owner);document.body.classList.toggle("owner",owner);
- for(const li of document.querySelectorAll(".paso")){const h=hecho(li.dataset.p);li.classList.toggle("hecho",h);li.querySelector(".num").textContent=h?"✓":li.dataset.n}
+ STEPS.forEach((s,i)=>{const el=$("paso-"+(i+1)),h=hecho(s.k);el.classList.toggle("ok",h);el.querySelector(".n").textContent=h?"✓":String(i+1)});
  for(const c of document.querySelectorAll("input[data-k]"))c.checked=!!pasos[c.dataset.k];
  const n=REQ.filter(hecho).length,sig=REQ.find(k=>!hecho(k));
- $("prog").textContent=n===REQ.length?"Completaste los seis pasos. Gracias.":`Llevas ${n} de ${REQ.length} pasos. Sigue con: ${NOMBRES[sig]}.`;
- $("bar").style.width=Math.round(100*n/REQ.length)+"%";
+ $("cuenta").textContent=`${n} de ${REQ.length}`;
+ $("sigue").textContent=sig?`Sigue: paso ${STEPS.findIndex(s=>s.k===sig)+1}, ${NOMBRES[sig]}`:"Completaste el piloto. Gracias.";
  $("r-del").hidden=!reg;
  const comp=reg?.skills||[],items=fb.items||{},hechas=comp.filter(s=>items[s]).length;
- $("estado").textContent=!conectado||!regOk?"Cargando…":!reg?(owner?"Eres el dueño de la página":"Aún no estás inscrito"):`Inscrito · plazo de evaluación: ${fechaTxt(reg.fecha_compromiso)}`;
+ $("estado").textContent=!conectado||!regOk?"Cargando…":!reg?(owner?"Eres el dueño de la página":"Aún no estás inscrito"):`Inscrito · evaluación antes del ${fechaTxt(reg.fecha_compromiso)}`;
  if(reg&&!prefill){prefill=true;$("r-nombre").value=reg.nombre||"";$("r-correo").value=reg.correo||"";$("r-cargo").value=reg.cargo||"";$("r-entidad").value=reg.entidad||"";$("r-ciudad").value=reg.ciudad||"";$("r-fecha").value=reg.fecha_compromiso||enDias(14);
   for(const c of $("r-skills").querySelectorAll("input"))c.checked=comp.includes(c.value);for(const k of["r-comp","r-anon","r-datos"])$(k).checked=true;$("r-btn").textContent="Actualizar inscripción"}
  $("fb-prog").textContent=reg?`Te comprometiste a evaluar ${comp.map(nombreSkill).join(", ")} antes del ${fechaTxt(reg.fecha_compromiso)}. Llevas ${hechas} de ${comp.length}.`:"Aún no hay evaluaciones.";
  const it=Object.entries(items);
- $("fb-mias").innerHTML=it.length?`<table class="stack"><thead><tr><th>Skill</th><th>Nota</th><th>Ahorro</th><th>Seguiría</th><th>Fecha</th></tr></thead><tbody>${it.map(([k,v])=>`<tr><td>${esc(nombreSkill(k))}</td><td>${esc(v.nota)} / 5</td><td>${esc(v.ahorro)}</td><td>${esc(v.seguir)}</td><td>${esc(fechaTxt(v.fecha))}</td></tr>`).join("")}</tbody></table><p class="small">Para corregir una, vuelve a guardarla con la misma skill.</p>`:"";
+ $("fb-mias").innerHTML=it.length?`<div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Nota</th><th>Ahorro</th><th>Seguiría</th><th>Fecha</th></tr></thead><tbody>${it.map(([k,v])=>`<tr><td>${esc(nombreSkill(k))}</td><td>${esc(v.nota)} / 5</td><td>${esc(v.ahorro)}</td><td>${esc(v.seguir)}</td><td>${esc(fechaTxt(v.fecha))}</td></tr>`).join("")}</tbody></table></div><p class="muted">Para corregir una, vuelve a guardarla con la misma skill.</p>`:"";
+ draw();
  if(owner)panel()}
 
 function panel(){const R=todos.reg,F=todos.fb,A=todos.av,ids=Object.keys(R);let fbN=0,vencidos=0,instalados=0;const filasFb=[];
@@ -345,7 +580,7 @@ $("f-reg").addEventListener("submit",async e=>{e.preventDefault();const m=$("r-m
  const ahora=new Date().toISOString();reg={...d,compromiso:true,anonimiza:true,autoriza_datos:true,creado:reg?.creado||ahora,actualizado:ahora};grabar(LSR,reg);prefill=true;
  if(modo==="db"){try{await db.doc("registros/"+uid).set(reg)}catch(err){}}
  mostrarEnvio("r-env-row","r-env",{tipo:"Inscripción",nombre:d.nombre,correo:d.correo,cargo:d.cargo,entidad:d.entidad,ciudad:d.ciudad,skills:skills.map(nombreSkill).join(", "),plazo:d.fecha_compromiso,compromisos:"Sí: probar y evaluar, casos anonimizados, autorización de datos (Ley 1581 de 2012)"});
- $("r-btn").textContent="Actualizar inscripción";b.disabled=false;m.className="msg ok";m.textContent="Último paso: toca «Enviar inscripción». Se abre una página de Google que confirma que llegó.";render()});
+ b.textContent="Actualizar inscripción";b.disabled=false;m.className="msg ok";m.textContent="Último paso: toca «Enviar inscripción». Se abre una página de Google que confirma que llegó.";render()});
 
 $("r-del").addEventListener("click",async()=>{const m=$("r-msg"),b=$("r-del");
  if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Confirmar: borrar inscripción, avance y evaluaciones";return}
@@ -368,6 +603,9 @@ $("f-fb").addEventListener("submit",async e=>{e.preventDefault();const m=$("b-ms
  b.disabled=false;m.className="msg ok";m.textContent="Último paso: toca «Enviar evaluación». Se abre una página de Google que confirma que llegó.";$("b-error").value="";$("b-cambio").value="";render()});
 for(const[id,msg]of[["r-env","r-msg"],["b-env","b-msg"]])$(id).addEventListener("click",()=>{$(msg).className="msg ok";$(msg).textContent="Enviado. Revisa que la página de Google diga que se registró tu respuesta."});
 
+const ro=new ResizeObserver(()=>draw());ro.observe(fig);
+const mo=new MutationObserver(()=>draw());mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>draw());
 render();
 const espera=setTimeout(()=>{if(!regOk)$("estado").textContent="No pude cargar tu inscripción. Recarga la página dentro de claude.ai."},10000);
 (async()=>{const C=window.claude;if(!C||!C.use){clearTimeout(espera);conectado=true;modoLocal();render();return}
