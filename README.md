@@ -8,29 +8,106 @@ igual cada vez.
 > **Estado: versión 0.2, piloto.** Las normas citadas están en revisión (ver
 > "Pendiente de revisión"). La IA proyecta; el juez o el funcionario decide y firma.
 
-## Cómo usarlo en tres pasos
+## Instalación paso a paso
 
-Necesitas un plan pago de Claude (Pro, Max, Team o Enterprise).
+Son unos 10 minutos. Hazlo en un computador, entrando a [claude.ai](https://claude.ai)
+con tu cuenta. Sirve cualquier cuenta de Claude, también la gratuita; con una
+paga tienes más uso al día.
 
-1. **Activa la ejecución de código.** En Claude: Configuración › Capacidades ›
-   *Ejecución de código y creación de archivos*.
-2. **Descarga las skills** de la [última versión](https://github.com/javierherrera1996/sustanciador/releases/latest) e instálalas:
-   - **Claude en el navegador o en el celular:** baja los seis `.zip` y súbelos
-     uno por uno en *Personalizar › Skills*, sin descomprimirlos.
-   - **App de escritorio con Cowork:** baja `sustanciador.plugin`, que trae las
-     seis juntas, y agrégalo como plugin.
-3. **Conecta Croma y Google (opcional).** Crea tu cuenta en Croma y conéctalo en
-   Configuración › Conectores. Haz lo mismo con Google si vas a usar el tablero
-   (`tablero-del-despacho.xlsx`, también en la última versión). Sin conectores,
-   las skills funcionan igual y marcan `[VERIFICAR]` donde falta el dato oficial.
+### Paso 1. Activa la creación de archivos
 
-Después abre una conversación nueva y pide la tarea con tus palabras, sin
-nombrar la skill. Usa casos de práctica o expedientes anonimizados.
+1. Abre [claude.ai/settings/capabilities](https://claude.ai/settings/capabilities).
+2. Activa **Ejecución de código y creación de archivos** (en inglés, *Code
+   execution and file creation*; en la versión nueva puede llamarse *Crear y
+   editar archivos*).
 
-**¿Estás en el piloto?** Inscríbete y deja tu evaluación en el
-[formulario del piloto](https://claude.ai/artifact/1xm48biHSwNYy4Av7J43bN).
+Sin esto, las skills no funcionan.
 
-### Prueba rápida
+### Paso 2. Descarga las seis skills
+
+Haz clic en cada archivo y quedará en tu carpeta de Descargas. **No los
+descomprimas.**
+
+| Skill | Archivo |
+|-------|---------|
+| Ficha de expediente | [ficha-de-expediente.zip](https://github.com/javierherrera1996/sustanciador/releases/latest/download/ficha-de-expediente.zip) |
+| Control de admisión | [control-de-admision.zip](https://github.com/javierherrera1996/sustanciador/releases/latest/download/control-de-admision.zip) |
+| Proyecto de fallo de tutela | [proyecto-fallo-tutela.zip](https://github.com/javierherrera1996/sustanciador/releases/latest/download/proyecto-fallo-tutela.zip) |
+| Respuesta a derecho de petición | [respuesta-derecho-de-peticion.zip](https://github.com/javierherrera1996/sustanciador/releases/latest/download/respuesta-derecho-de-peticion.zip) |
+| Verificar citas | [verificar-citas.zip](https://github.com/javierherrera1996/sustanciador/releases/latest/download/verificar-citas.zip) |
+| Cálculo de términos | [calculo-de-terminos.zip](https://github.com/javierherrera1996/sustanciador/releases/latest/download/calculo-de-terminos.zip) |
+
+> **En Mac con Safari**, el archivo puede abrirse solo y verás una carpeta en
+> lugar del `.zip`. Haz clic derecho sobre la carpeta › **Comprimir** y usa el
+> `.zip` que aparece al lado.
+
+### Paso 3. Súbelas a Claude, una por una
+
+1. Abre [claude.ai/customize/skills](https://claude.ai/customize/skills)
+   (menú **Personalizar › Skills**).
+2. Haz clic en el botón **+** y luego en **Crear skill** (*Create skill*).
+3. Elige **Subir una skill** (*Upload a skill*) y selecciona uno de los `.zip`
+   de tu carpeta de Descargas.
+4. Revisa que la skill aparezca en la lista con el interruptor encendido.
+5. Repite los pasos 2 a 4 con los otros cinco archivos.
+
+Si tu cuenta es de tu entidad o universidad (plan Team o Enterprise) y no ves
+la opción de skills, pídele al administrador de la cuenta que las active.
+
+### Paso 4. Comprueba que quedó instalada
+
+Abre una conversación nueva y escribe:
+
+> Notificaron personalmente el auto admisorio de un verbal el 19 de agosto de
+> 2026. El traslado es de 20 días. ¿Hasta cuándo hay para contestar?
+
+Si responde **miércoles 16 de septiembre de 2026** y dice que lo calculó con un
+programa, quedó bien. No hace falta nombrar la skill: Claude la usa sola cuando
+el pedido encaja.
+
+### Paso 5 (opcional). Conecta Croma
+
+Con Croma, Claude consulta las relatorías, las normas y los registros públicos
+oficiales en lugar de dejar `[VERIFICAR]`.
+
+1. Abre [este enlace](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Croma%20%7C%20The%20API%20for%20government%20data&connectorUrl=https%3A%2F%2Fapi.croma.run%2Fmcp): deja Croma listo para agregar en tu Claude.
+   Pulsa **Agregar** (*Add*).
+2. Claude te lleva a Croma: crea tu cuenta (tiene plan gratuito, sin tarjeta)
+   e inicia sesión.
+3. Si en una conversación no lo usa, revisa en el botón **+** de abajo a la
+   izquierda › **Conectores** que Croma esté encendido.
+
+### Paso 6 (opcional). Tablero de vencimientos en Google Sheets
+
+1. Descarga [tablero-del-despacho.xlsx](https://github.com/javierherrera1996/sustanciador/releases/latest/download/tablero-del-despacho.xlsx), súbelo a
+   Google Drive y ábrelo con Google Sheets.
+2. Conecta Google en [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
+3. Pega el enlace de la hoja en la conversación cuando pidas, por ejemplo,
+   "registra este término en el tablero". Más detalles en [CONECTORES.md](CONECTORES.md).
+
+### Si algo falla
+
+| Problema | Qué hacer |
+|----------|-----------|
+| No aparece la opción de skills | Revisa el paso 1. Si la cuenta es de tu entidad, pídele al administrador que active las skills |
+| Al subir, dice que el archivo no sirve | Sube el `.zip` tal como se descargó. Si se convirtió en carpeta, comprímela (ver nota de Safari) |
+| Claude no usa la skill | Revisa que esté encendida en [Personalizar › Skills](https://claude.ai/customize/skills) y abre una conversación nueva |
+| Croma no responde | Botón **+** › **Conectores**: que esté encendido. Si pide iniciar sesión, hazlo de nuevo |
+
+### ¿Usas la app de escritorio con Cowork?
+
+Ahí puedes instalar las seis de una vez. En **Personalizar › Plugins**, elige
+**Agregar marketplace** (*Add marketplace*), escribe
+`javierherrera1996/sustanciador` e instala **sustanciador** desde **Descubrir**
+(*Discover*). También puedes descargar [sustanciador.plugin](https://github.com/javierherrera1996/sustanciador/releases/latest/download/sustanciador.plugin)
+y subirlo con la opción de subir de esa misma pantalla.
+
+### ¿Estás en el piloto?
+
+Inscríbete y deja tu evaluación en el [formulario del piloto](https://claude.ai/artifact/1xm48biHSwNYy4Av7J43bN). Usa casos
+de práctica o expedientes anonimizados.
+
+## Prueba rápida
 
 | Skill | Pídele a Claude | Debería |
 |-------|-----------------|---------|
