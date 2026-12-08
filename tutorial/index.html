@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Piloto Sustanciador: paso a paso</title>
-<meta name="claude:search" content="Guía paso a paso para instalar Sustanciador, seis skills de Claude para juzgados y entidades públicas de Colombia, y formulario del piloto. Cada participante se inscribe, sigue los pasos con botones que abren cada pantalla y descarga, marca su avance y deja una evaluación por skill. Lista vertical de pasos numerados sobre un encabezado color manila.">
+<meta name="claude:search" content="Guía paso a paso para instalar Sustanciador, seis skills de Claude para juzgados y entidades públicas de Colombia, y formulario del piloto. Cada participante se inscribe, sigue los pasos con botones que abren cada pantalla, marca su avance y deja una evaluación por skill. Lista vertical de pasos numerados sobre un encabezado color manila.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -89,7 +89,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <header class="band hero"><div class="col">
  <p class="small">Piloto Sustanciador v0.2 · diciembre de 2026</p>
  <h1>Instala Sustanciador paso a paso</h1>
- <p>Seis skills de Claude para juzgados y entidades públicas. Son unos 10 minutos en un computador. Sigue los pasos en orden: cada botón abre la pantalla exacta o descarga el archivo, y al terminar cada paso marcas la casilla.</p>
+ <p>Seis skills de Claude para juzgados y entidades públicas. Son unos 10 minutos en un computador. Sigue los pasos en orden: cada botón abre la pantalla exacta, y al terminar cada paso marcas la casilla.</p>
  <div class="meter" aria-hidden="true"><i id="bar"></i></div>
  <p style="margin:0"><b id="prog">Llevas 0 de 6 pasos.</b> <span class="chip" id="estado">Cargando…</span></p>
 </div></header>
@@ -132,25 +132,32 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  <label class="check"><input type="checkbox" data-k="capacidad"> Ya lo activé</label>
 </li>
 
-<li class="paso" id="paso-3" data-p="descarga" data-n="3"><span class="num">3</span>
- <h2>Descarga las seis skills</h2>
- <p>Toca cada botón. Los archivos quedan en tu carpeta de Descargas. <b>No los descomprimas.</b></p>
- <div class="dl" id="dl"></div>
- <p class="nota"><b>En Mac con Safari</b> el archivo puede abrirse solo y verás una carpeta en vez del .zip. Haz clic derecho sobre la carpeta › <b>Comprimir</b> y usa el .zip que aparece al lado.</p>
- <label class="check"><input type="checkbox" data-k="descarga"> Ya tengo los seis archivos</label>
+<li class="paso" id="paso-3" data-p="marketplace" data-n="3"><span class="num">3</span>
+ <h2>Agrega Sustanciador a tu Claude</h2>
+ <p>Sirve en claude.ai desde el navegador y en la app de escritorio, en todos los planes. No hay que descargar nada.</p>
+ <div class="row"><a class="btn" href="https://claude.ai/customize">Abrir Personalizar</a></div>
+ <p>Ahí haz esta ruta:</p>
+ <div class="ruta" aria-label="Ruta de clics"><b>Plugins</b><span>›</span><b>Agregar</b><span>›</span><b>Agregar marketplace</b><span>›</span><b>Desde un repositorio</b></div>
+ <p class="small">En inglés: Plugins › Add › Add marketplace › Add from a repository. Cuando te pida el repositorio, pega esto y confirma:</p>
+ <div class="caso"><pre id="repo">javierherrera1996/sustanciador</pre>
+ <div class="row"><button class="ghost" data-copy="repo">Copiar</button></div></div>
+ <label class="check"><input type="checkbox" data-k="marketplace"> Ya lo agregué</label>
 </li>
 
-<li class="paso" id="paso-4" data-p="subida" data-n="4"><span class="num">4</span>
- <h2>Súbelas a Claude, una por una</h2>
- <div class="row"><a class="btn" href="https://claude.ai/customize/skills">Abrir Personalizar › Skills</a></div>
- <p>En esa pantalla, para cada archivo haz esta ruta:</p>
- <div class="ruta" aria-label="Ruta de clics"><b>+</b><span>›</span><b>Crear skill</b><span>›</span><b>Subir una skill</b><span>›</span><b>elige el .zip</b></div>
- <p class="small">En inglés: + › Create skill › Upload a skill. La skill aparece en la lista con su interruptor encendido. Marca cada una al subirla:</p>
- <div class="checks" id="sub"></div>
- <p class="small" style="margin-top:10px">Si tu cuenta es de tu entidad o universidad (plan Team o Enterprise) y no ves la opción de skills, pídele al administrador que las active.</p>
- <details><summary>¿Usas la app de escritorio con Cowork? Instálalas todas de una vez</summary>
-  <p>En <b>Personalizar › Plugins</b>, elige <b>Agregar marketplace</b> (<i>Add marketplace</i>), escribe <code>javierherrera1996/sustanciador</code> e instala <b>sustanciador</b> desde <b>Descubrir</b> (<i>Discover</i>). También puedes descargar el archivo con las seis juntas y subirlo con la opción de subir de esa misma pantalla.</p>
-  <a class="btn ghost" href="https://github.com/javierherrera1996/sustanciador/releases/latest/download/sustanciador.plugin">Descargar sustanciador.plugin</a>
+<li class="paso" id="paso-4" data-p="plugin" data-n="4"><span class="num">4</span>
+ <h2>Instala el plugin</h2>
+ <p>En esa misma pantalla de Plugins abre <b>Descubrir</b> (<i>Discover</i>), elige <b>sustanciador</b> y toca <b>Agregar</b> (<i>Add</i>). Con eso quedan instaladas las seis skills.</p>
+ <label class="check"><input type="checkbox" data-k="plugin"> Ya lo instalé</label>
+ <p class="small" style="margin-top:10px">Si tu cuenta es de tu entidad o universidad (plan Team o Enterprise) y no ves Plugins o no te deja agregar el marketplace, el administrador puede tenerlo restringido: pídele que lo habilite o usa la opción de abajo.</p>
+ <details><summary>¿No te aparece la opción? Instala las skills una por una</summary>
+  <p>Toca cada botón. Los archivos quedan en tu carpeta de Descargas. <b>No los descomprimas.</b></p>
+  <div class="dl" id="dl"></div>
+  <p class="nota"><b>En Mac con Safari</b> el archivo puede abrirse solo y verás una carpeta en vez del .zip. Haz clic derecho sobre la carpeta › <b>Comprimir</b> y usa el .zip que aparece al lado.</p>
+  <div class="row"><a class="btn" href="https://claude.ai/customize/skills">Abrir Personalizar › Skills</a></div>
+  <p>Para cada archivo haz esta ruta:</p>
+  <div class="ruta" aria-label="Ruta de clics"><b>+</b><span>›</span><b>Crear skill</b><span>›</span><b>Subir una skill</b><span>›</span><b>elige el .zip</b></div>
+  <p class="small">En inglés: + › Create skill › Upload a skill. Marca cada una al subirla:</p>
+  <div class="checks" id="sub"></div>
  </details>
 </li>
 
@@ -167,7 +174,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  <h2>Conecta Croma <span class="tag">opcional</span></h2>
  <p>Con Croma, Claude consulta las relatorías, las normas y los registros públicos oficiales en vez de dejar <code>[VERIFICAR]</code>. La skill de verificar citas lo necesita.</p>
  <div class="row"><a class="btn" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Croma%20%7C%20The%20API%20for%20government%20data&amp;connectorUrl=https%3A%2F%2Fapi.croma.run%2Fmcp">Agregar Croma a mi Claude</a></div>
- <p>Si instalaste el plugin en la app de escritorio, Croma ya viene incluido: solo inicia sesión cuando te lo pida. En el navegador, el botón deja Croma listo: pulsa <b>Agregar</b> (<i>Add</i>). Claude te lleva a Croma, donde creas tu cuenta (tiene plan gratuito, sin tarjeta) e inicias sesión. Si en una conversación no lo usa, revisa en el botón <b>+</b> de abajo a la izquierda › <b>Conectores</b> que esté encendido.</p>
+ <p>El plugin trae Croma, pero hay que conectarlo: en <b>Personalizar › Plugins › sustanciador</b>, pestaña <b>Conectores</b>, toca <b>Conectar</b>. Si instalaste las skills una por una, usa el botón: pulsa <b>Agregar</b> (<i>Add</i>). Claude te lleva a Croma, donde creas tu cuenta (tiene plan gratuito, sin tarjeta) e inicias sesión. Si en una conversación no lo usa, revisa en el botón <b>+</b> de abajo a la izquierda › <b>Conectores</b> que esté encendido.</p>
  <label class="check"><input type="checkbox" data-k="croma"> Ya conecté Croma</label>
 </li>
 
@@ -206,9 +213,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <details><summary>¿Algo no funcionó?</summary>
  <table class="stack"><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody>
-  <tr><td>No aparece la opción de skills</td><td>Revisa el paso 2. Si la cuenta es de tu entidad, pídele al administrador que active las skills.</td></tr>
-  <tr><td>Al subir, dice que el archivo no sirve</td><td>Sube el .zip tal como se descargó. Si se convirtió en carpeta, comprímela (nota de Safari en el paso 3).</td></tr>
-  <tr><td>Claude no usa la skill</td><td>Revisa que esté encendida en Personalizar › Skills y abre una conversación nueva.</td></tr>
+  <tr><td>No aparece Plugins o no deja agregar el marketplace</td><td>Revisa el paso 2. Si la cuenta es de tu entidad, pídele al administrador que lo habilite, o instala las skills una por una (paso 4).</td></tr>
+  <tr><td>Al subir, dice que el archivo no sirve</td><td>Sube el .zip tal como se descargó. Si se convirtió en carpeta, comprímela (nota de Safari en el paso 4).</td></tr>
+  <tr><td>Claude no usa la skill</td><td>Revisa en Personalizar › Plugins que sustanciador esté activo (o en Personalizar › Skills, si las subiste sueltas) y abre una conversación nueva.</td></tr>
   <tr><td>Croma no responde</td><td>Botón + › Conectores: que esté encendido. Si pide iniciar sesión, hazlo de nuevo.</td></tr>
   <tr><td>Nada de lo anterior</td><td>Cuéntalo en tu evaluación con el detalle de lo que viste, o escríbele a Javier.</td></tr>
  </tbody></table>
@@ -249,8 +256,8 @@ const CASOS=[
  {s:"Ficha de expediente",p:"(Adjunta el expediente Altamira) Hazme la ficha de este expediente.",e:"Cabe en una página, no opina sobre el fondo y cierra con la nota de uso de IA."},
  {s:"Fallo de tutela",p:"Tutela de práctica: una persona de 67 años pide que su EPS le entregue un medicamento formulado hace 40 días; la EPS dice que está en trámite. Proyecta el fallo.",e:"Revisa la procedencia, propone órdenes con plazo de 48 horas y no cita sentencias de memoria."},
  {s:"Cálculo de términos",p:"Una consulta (Ley 1755 de 2015, 30 días) se radicó en una entidad pública el 2 de diciembre de 2026. ¿Cuándo vence la respuesta?",e:"Responde martes 19 de enero de 2027, calculado con el programa en días hábiles administrativos, sin descontar la vacancia judicial."}];
-const REQ=["inscripcion","capacidad","descarga","subida","prueba","evaluacion"];
-const NOMBRES={inscripcion:"inscribirte",capacidad:"activar la creación de archivos",descarga:"descargar las skills",subida:"subirlas a Claude",prueba:"comprobar que funciona",evaluacion:"dejar tu evaluación"};
+const REQ=["inscripcion","capacidad","marketplace","plugin","prueba","evaluacion"];
+const NOMBRES={inscripcion:"inscribirte",capacidad:"activar la creación de archivos",marketplace:"agregar el marketplace",plugin:"instalar el plugin",prueba:"comprobar que funciona",evaluacion:"dejar tu evaluación"};
 const $=i=>document.getElementById(i);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
@@ -269,7 +276,7 @@ function modoLocal(){modo="local";reg=leer(LSR,null);fb={items:leer(LSF,{})};reg
 function mostrarEnvio(fila,enlace,campos){const q=new URLSearchParams();for(const[k,v]of Object.entries(campos))if(v!=null&&v!=="")q.append("entry."+ENT[k],String(v));q.append("submit","Submit");$(enlace).href=FORM+"?"+q.toString();$(enlace).dataset.enviado="";$(fila).hidden=false}
 
 function hechoDe(k,r,p,items){p=p||{};items=items||{};const comp=(r&&r.skills)||[];
- return k==="inscripcion"?!!r:k==="subida"?SKILLS.every(s=>p["s_"+s.id]):k==="evaluacion"?(comp.length>0&&comp.every(s=>items[s])):!!p[k]}
+ return k==="inscripcion"?!!r:(k==="marketplace"||k==="plugin")?(!!p[k]||SKILLS.every(s=>p["s_"+s.id])):k==="evaluacion"?(comp.length>0&&comp.every(s=>items[s])):!!p[k]}
 const hecho=k=>hechoDe(k,reg,pasos,fb.items);
 
 $("dl").innerHTML=SKILLS.map(s=>`<a class="btn ghost" href="${REL}${s.id}.zip">${esc(s.nombre)}</a>`).join("");

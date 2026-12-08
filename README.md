@@ -23,7 +23,28 @@ paga tienes más uso al día.
 
 Sin esto, las skills no funcionan.
 
-### Paso 2. Descarga las seis skills
+### Paso 2. Agrega el marketplace de Sustanciador
+
+Sirve en claude.ai desde el navegador y en la app de escritorio, en todos los
+planes. No hay que descargar nada.
+
+1. Abre [claude.ai/customize](https://claude.ai/customize) (menú **Personalizar**)
+   y entra a la pestaña **Plugins**.
+2. Toca **Agregar** › **Agregar marketplace** › **Desde un repositorio** (en
+   inglés, *Add › Add marketplace › Add from a repository*).
+3. Escribe `javierherrera1996/sustanciador` y confirma.
+
+### Paso 3. Instala el plugin
+
+En esa misma pantalla abre **Descubrir** (*Discover*), elige **sustanciador** y
+toca **Agregar** (*Add*). Con eso quedan instaladas las seis skills.
+
+Si tu cuenta es de tu entidad o universidad (plan Team o Enterprise) y no ves
+Plugins o no te deja agregar el marketplace, el administrador puede tenerlo
+restringido: pídele que lo habilite o instala las skills una por una.
+
+<details>
+<summary>¿No te aparece la opción? Instala las skills una por una</summary>
 
 Haz clic en cada archivo y quedará en tu carpeta de Descargas. **No los
 descomprimas.**
@@ -41,20 +62,14 @@ descomprimas.**
 > lugar del `.zip`. Haz clic derecho sobre la carpeta › **Comprimir** y usa el
 > `.zip` que aparece al lado.
 
-### Paso 3. Súbelas a Claude, una por una
+Luego abre [claude.ai/customize/skills](https://claude.ai/customize/skills) y,
+para cada archivo, haz **+** › **Crear skill** › **Subir una skill** (*Create
+skill › Upload a skill*) y elige el `.zip`. Revisa que cada skill quede con el
+interruptor encendido.
 
-1. Abre [claude.ai/customize/skills](https://claude.ai/customize/skills)
-   (menú **Personalizar › Skills**).
-2. Haz clic en el botón **+** y luego en **Crear skill** (*Create skill*).
-3. Elige **Subir una skill** (*Upload a skill*) y selecciona uno de los `.zip`
-   de tu carpeta de Descargas.
-4. Revisa que la skill aparezca en la lista con el interruptor encendido.
-5. Repite los pasos 2 a 4 con los otros cinco archivos.
+</details>
 
-Si tu cuenta es de tu entidad o universidad (plan Team o Enterprise) y no ves
-la opción de skills, pídele al administrador de la cuenta que las active.
-
-### Paso 4. Comprueba que quedó instalada
+### Paso 4. Comprueba que quedó instalado
 
 Abre una conversación nueva y escribe:
 
@@ -70,8 +85,10 @@ el pedido encaja.
 Con Croma, Claude consulta las relatorías, las normas y los registros públicos
 oficiales en lugar de dejar `[VERIFICAR]`.
 
-1. Abre [este enlace](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Croma%20%7C%20The%20API%20for%20government%20data&connectorUrl=https%3A%2F%2Fapi.croma.run%2Fmcp): deja Croma listo para agregar en tu Claude.
-   Pulsa **Agregar** (*Add*).
+1. El plugin trae Croma, pero hay que conectarlo: en **Personalizar ›
+   Plugins › sustanciador**, pestaña **Conectores**, toca **Conectar**. Si
+   instalaste las skills una por una, abre [este enlace](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Croma%20%7C%20The%20API%20for%20government%20data&connectorUrl=https%3A%2F%2Fapi.croma.run%2Fmcp)
+   y pulsa **Agregar** (*Add*).
 2. Claude te lleva a Croma: crea tu cuenta (tiene plan gratuito, sin tarjeta)
    e inicia sesión.
 3. Si en una conversación no lo usa, revisa en el botón **+** de abajo a la
@@ -89,18 +106,10 @@ oficiales en lugar de dejar `[VERIFICAR]`.
 
 | Problema | Qué hacer |
 |----------|-----------|
-| No aparece la opción de skills | Revisa el paso 1. Si la cuenta es de tu entidad, pídele al administrador que active las skills |
+| No aparece Plugins o no deja agregar el marketplace | Revisa el paso 1. Si la cuenta es de tu entidad, pídele al administrador que lo habilite, o instala las skills una por una |
 | Al subir, dice que el archivo no sirve | Sube el `.zip` tal como se descargó. Si se convirtió en carpeta, comprímela (ver nota de Safari) |
-| Claude no usa la skill | Revisa que esté encendida en [Personalizar › Skills](https://claude.ai/customize/skills) y abre una conversación nueva |
+| Claude no usa la skill | Revisa en [Personalizar](https://claude.ai/customize) › Plugins que sustanciador esté activo (o en Skills, si las subiste sueltas) y abre una conversación nueva |
 | Croma no responde | Botón **+** › **Conectores**: que esté encendido. Si pide iniciar sesión, hazlo de nuevo |
-
-### ¿Usas la app de escritorio con Cowork?
-
-Ahí puedes instalar las seis de una vez. En **Personalizar › Plugins**, elige
-**Agregar marketplace** (*Add marketplace*), escribe
-`javierherrera1996/sustanciador` e instala **sustanciador** desde **Descubrir**
-(*Discover*). También puedes descargar [sustanciador.plugin](https://github.com/javierherrera1996/sustanciador/releases/latest/download/sustanciador.plugin)
-y subirlo con la opción de subir de esa misma pantalla.
 
 ### ¿Estás en el piloto?
 
@@ -180,9 +189,9 @@ en la [política de privacidad](PRIVACIDAD.md).
 - **`calculo-de-terminos`** ejecuta `scripts/terminos.py` en el entorno de
   código de Claude. Solo usa las fechas que le das (o un CSV de tu tablero) y no
   se conecta a internet.
-- **Croma**: el plugin lo declara, así que en la app de escritorio y en Claude
-  Code queda agregado al instalarlo; en el navegador se agrega con el enlace del
-  paso 5. Funciona solo cuando inicias sesión con tu cuenta de Croma (tiene plan
+- **Croma**: el plugin lo declara; al instalarlo aparece en la pestaña
+  Conectores del plugin y se conecta desde ahí. Si instalaste las skills sueltas,
+  se agrega con el enlace del paso 5. Funciona solo cuando inicias sesión con tu cuenta de Croma (tiene plan
   gratuito; las consultas gastan créditos de esa cuenta). Las skills le envían
   consultas a `https://api.croma.run/mcp` con números de radicado, NIT, números de
   sentencia, nombres de normas, números de tarjeta profesional, el nombre de la

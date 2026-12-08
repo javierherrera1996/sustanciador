@@ -42,7 +42,8 @@ aprueban, cualquier persona lo instala con un botón desde Claude.
 
 ## Croma
 
-El plugin declara Croma en `.mcp.json`. Al instalarlo en la app de escritorio o
-en Claude Code queda agregado y cada usuario inicia sesión con su cuenta de
-Croma. Los `.zip` sueltos para Claude en el navegador no traen conectores: ahí se
-agrega con el enlace del paso 5 del README.
+El plugin declara Croma en `.mcp.json`. En claude.ai (navegador o app de
+escritorio) aparece en la pestaña Conectores del plugin y cada usuario lo conecta
+con su cuenta de Croma; según la ayuda de Claude, instalar no conecta nada solo.
+En Claude Code queda agregado al instalar. Los `.zip` sueltos no traen
+conectores: ahí se agrega con el enlace del paso 5 del README.
