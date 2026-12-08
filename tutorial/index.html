@@ -44,6 +44,7 @@ a{color:var(--blue)}p{margin:0 0 .8em}
 .btn.ghost{background:transparent;color:var(--blue)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+[hidden]{display:none!important}
 .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 .dl a.bajado::after{content:"✓";font-weight:700}
 .ruta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
@@ -98,7 +99,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <li class="paso" id="paso-1" data-p="inscripcion" data-n="1"><span class="num">1</span>
  <h2>Inscríbete y comprométete</h2>
- <p class="small">Tus datos los ve solo Javier Herrera, dueño de esta página. No escribas aquí datos de ningún expediente.</p>
+ <p class="small">Tus datos llegan a una hoja de cálculo que solo ve Javier Herrera. No escribas aquí datos de ningún expediente.</p>
  <form id="f-reg" novalidate>
   <div class="two">
    <div><label for="r-nombre">Nombre completo</label><input type="text" id="r-nombre" autocomplete="name"></div>
@@ -119,7 +120,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <label><input type="checkbox" id="r-datos"> Autorizo a Javier Herrera a usar estos datos solo para coordinar el piloto y contactarme sobre mi evaluación (Ley 1581 de 2012). Puedo pedir que los corrija o los borre cuando quiera.</label>
   </div>
   <div><button type="submit" id="r-btn">Inscribirme</button> <button type="button" class="ghost" id="r-del" hidden>Borrar mi inscripción</button> <span class="msg" id="r-msg" role="status"></span></div>
-  <div class="row" id="r-wa-row" hidden><a class="btn" id="r-wa" href="https://wa.me/573016103759">Enviar por WhatsApp</a> <button type="button" class="ghost" data-copytxt="reg">Copiar texto</button></div>
+  <div class="row" id="r-env-row" hidden><a class="btn" id="r-env" href="#">Enviar inscripción</a></div>
  </form>
 </li>
 
@@ -195,8 +196,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    </div>
    <div><label for="b-error">¿Inventó algo, se equivocó o se saltó un paso? Cuéntalo con detalle</label><textarea id="b-error"></textarea></div>
    <div><label for="b-cambio">¿Qué le cambiarías o qué le falta?</label><textarea id="b-cambio"></textarea></div>
-   <div><button type="submit" id="b-btn">Guardar evaluación</button> <span class="msg" id="b-msg" role="status"></span></div>
-   <div class="row" id="b-wa-row" hidden><a class="btn" id="b-wa" href="https://wa.me/573016103759">Enviar por WhatsApp</a> <button type="button" class="ghost" data-copytxt="fb">Copiar texto</button></div>
+   <div><button type="submit" id="b-btn">Preparar evaluación</button> <span class="msg" id="b-msg" role="status"></span></div>
+   <div class="row" id="b-env-row" hidden><a class="btn" id="b-env" href="#">Enviar evaluación</a></div>
   </form>
   <div id="fb-mias" style="margin-top:16px"></div>
  </div></div>
@@ -218,6 +219,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section id="panel" class="band" style="border-top:1px solid var(--line)"><div class="col">
  <h2>Panel del piloto</h2>
  <p class="small">Solo lo ves tú, como dueño de la página.</p>
+ <p><a class="btn" href="https://docs.google.com/spreadsheets/d/1302Mlra94bysRilA9OXmbUVKCNEroTMQ6HAz-T5Oetg/edit">Abrir la hoja de inscripciones y evaluaciones</a></p>
+ <p class="small">La lista completa está en la hoja. Abajo aparecen solo quienes la página reconoció con su cuenta de Claude.</p>
  <div class="stats" id="p-stats"></div>
  <h3>Inscritos</h3>
  <div class="scroll"><table class="stack" id="p-ins"></table></div>
@@ -255,13 +258,15 @@ const hoy=()=>iso(new Date());
 const enDias=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
 const fechaTxt=s=>{if(!s)return"";const[a,m,d]=String(s).slice(0,10).split("-").map(Number);return new Date(a,m-1,d).toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"})};
 const nombreSkill=id=>(SKILLS.find(s=>s.id===id)||{}).nombre||id;
-const LS="sustanciador-pasos",LSR="sustanciador-reg",LSF="sustanciador-fb",WA="573016103759";
-let modo=null,textos={reg:"",fb:""},db=null,uid=null,owner=false,conectado=false,reg=null,regOk=false,fb={},fbOk=false,prefill=false,avOk=false,todos={reg:{},fb:{},av:{}};
+const LS="sustanciador-pasos",LSR="sustanciador-reg",LSF="sustanciador-fb";
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfhJPLCkMKDG6EGe-rzOv83XhnnW4bCSHKDYVNz8qLmkt9a2w/formResponse";
+const ENT={tipo:403410687,nombre:801906494,correo:1991108246,cargo:1551733077,entidad:1598255981,ciudad:1023334171,skills:2093852225,plazo:1212230041,compromisos:731574710,skill:690124893,caso:2050422420,nota:2125705134,ahorro:1408582775,seguir:497588271,error:1749053015,cambio:922599735};
+let modo=null,db=null,uid=null,owner=false,conectado=false,reg=null,regOk=false,fb={},fbOk=false,prefill=false,avOk=false,todos={reg:{},fb:{},av:{}};
 let pasos={};try{pasos=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){pasos={}}
 const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")??d}catch(e){return d}};
 const grabar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-function modoWA(){modo="wa";reg=leer(LSR,null);fb={items:leer(LSF,{})};regOk=true;fbOk=true}
-function mostrarWA(fila,enlace,clave,texto){textos[clave]=texto;$(enlace).href="https://wa.me/"+WA+"?text="+encodeURIComponent(texto);$(fila).hidden=false}
+function modoLocal(){modo="local";reg=leer(LSR,null);fb={items:leer(LSF,{})};regOk=true;fbOk=true}
+function mostrarEnvio(fila,enlace,campos){const q=new URLSearchParams();for(const[k,v]of Object.entries(campos))if(v!=null&&v!=="")q.append("entry."+ENT[k],String(v));q.append("submit","Submit");$(enlace).href=FORM+"?"+q.toString();$(enlace).dataset.enviado="";$(fila).hidden=false}
 
 function hechoDe(k,r,p,items){p=p||{};items=items||{};const comp=(r&&r.skills)||[];
  return k==="inscripcion"?!!r:k==="subida"?SKILLS.every(s=>p["s_"+s.id]):k==="evaluacion"?(comp.length>0&&comp.every(s=>items[s])):!!p[k]}
@@ -276,8 +281,8 @@ $("casos").innerHTML=CASOS.map((c,i)=>`<div class="caso"><b>${esc(c.s)}</b><pre 
 $("r-fecha").value=enDias(14);
 
 $("dl").addEventListener("click",e=>{const a=e.target.closest("a");if(a)a.classList.add("bajado")});
-document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy],[data-copytxt]");if(!b)return;const t=b.textContent;
- try{await navigator.clipboard.writeText(b.dataset.copytxt?textos[b.dataset.copytxt]:$(b.dataset.copy).textContent);b.textContent="Copiado"}catch(err){b.textContent="Selecciona el texto y cópialo"}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const t=b.textContent;
+ try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent="Copiado"}catch(err){b.textContent="Selecciona el texto y cópialo"}
  setTimeout(()=>b.textContent=t,1800)});
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;pasos={...pasos,[k]:e.target.checked};guardar();render()});
 
@@ -296,9 +301,9 @@ function render(){
  const n=REQ.filter(hecho).length,sig=REQ.find(k=>!hecho(k));
  $("prog").textContent=n===REQ.length?"Completaste los seis pasos. Gracias.":`Llevas ${n} de ${REQ.length} pasos. Sigue con: ${NOMBRES[sig]}.`;
  $("bar").style.width=Math.round(100*n/REQ.length)+"%";
- $("r-del").hidden=!reg||modo==="wa";
+ $("r-del").hidden=!reg;
  const comp=reg?.skills||[],items=fb.items||{},hechas=comp.filter(s=>items[s]).length;
- $("estado").textContent=!conectado?"Cargando…":modo==="wa"?(reg?"Inscripción preparada en este navegador":"Tu inscripción y tu evaluación le llegan a Javier por WhatsApp"):!regOk?"Cargando…":!reg?(owner?"Eres el dueño de la página":"Aún no estás inscrito"):`Inscrito · plazo de evaluación: ${fechaTxt(reg.fecha_compromiso)}`;
+ $("estado").textContent=!conectado||!regOk?"Cargando…":!reg?(owner?"Eres el dueño de la página":"Aún no estás inscrito"):`Inscrito · plazo de evaluación: ${fechaTxt(reg.fecha_compromiso)}`;
  if(reg&&!prefill){prefill=true;$("r-nombre").value=reg.nombre||"";$("r-correo").value=reg.correo||"";$("r-cargo").value=reg.cargo||"";$("r-entidad").value=reg.entidad||"";$("r-ciudad").value=reg.ciudad||"";$("r-fecha").value=reg.fecha_compromiso||enDias(14);
   for(const c of $("r-skills").querySelectorAll("input"))c.checked=comp.includes(c.value);for(const k of["r-comp","r-anon","r-datos"])$(k).checked=true;$("r-btn").textContent="Actualizar inscripción"}
  $("fb-prog").textContent=reg?`Te comprometiste a evaluar ${comp.map(nombreSkill).join(", ")} antes del ${fechaTxt(reg.fecha_compromiso)}. Llevas ${hechas} de ${comp.length}.`:"Aún no hay evaluaciones.";
@@ -321,9 +326,6 @@ function panel(){const R=todos.reg,F=todos.fb,A=todos.av,ids=Object.keys(R);let 
  const csv=(cols,rows)=>[cols.join(","),...rows.map(r=>cols.map(c=>`"${String(r[c]??"").replace(/"/g,'""')}"`).join(","))].join("\n");
  $("p-csv1").onclick=()=>copiarA(csv(cI,filasIns),$("p-msg"));$("p-csv2").onclick=()=>copiarA(csv(cF,filasFb),$("p-msg"))}
 
-function regWA(d,skills,m){modo="wa";reg={...d,creado:hoy()};grabar(LSR,reg);prefill=true;$("r-btn").textContent="Actualizar inscripción";
-  mostrarWA("r-wa-row","r-wa","reg",`Inscripción al piloto Sustanciador\nNombre: ${d.nombre}\nCorreo: ${d.correo}\nCargo: ${d.cargo}\nDónde trabajo: ${d.entidad}\nCiudad: ${d.ciudad||"-"}\nSkills que voy a probar: ${skills.map(nombreSkill).join(", ")}\nEnviaré mi evaluación antes del: ${fechaTxt(d.fecha_compromiso)}\nAcepto los tres compromisos: probar y evaluar, usar casos anonimizados y la autorización de datos (Ley 1581 de 2012).`);
-  m.className="msg ok";m.textContent="Último paso: toca Enviar por WhatsApp para que Javier reciba tu inscripción.";render();}
 $("f-reg").addEventListener("submit",async e=>{e.preventDefault();const m=$("r-msg");m.className="msg err";
  const skills=[...$("r-skills").querySelectorAll("input:checked")].map(c=>c.value);
  const d={nombre:$("r-nombre").value.trim(),correo:$("r-correo").value.trim(),cargo:$("r-cargo").value,entidad:$("r-entidad").value,ciudad:$("r-ciudad").value.trim(),skills,fecha_compromiso:$("r-fecha").value};
@@ -331,49 +333,42 @@ $("f-reg").addEventListener("submit",async e=>{e.preventDefault();const m=$("r-m
  if(skills.length<2)return m.textContent="Marca al menos dos skills para probar.";
  if(!d.fecha_compromiso||d.fecha_compromiso<hoy())return m.textContent="La fecha de tu evaluación debe ser hoy o después.";
  if(!$("r-comp").checked||!$("r-anon").checked||!$("r-datos").checked)return m.textContent="Para inscribirte debes aceptar los tres compromisos.";
- if(modo==="wa")return regWA(d,skills,m);
  if(!regOk)return m.textContent="Aún estoy cargando tu inscripción; intenta en unos segundos.";
- const b=$("r-btn");b.disabled=true;m.className="msg";m.textContent="Guardando…";
- try{const ahora=new Date().toISOString();await db.doc("registros/"+uid).set({...d,compromiso:true,anonimiza:true,autoriza_datos:true,creado:reg?.creado||ahora,actualizado:ahora});
-  m.className="msg ok";m.textContent="Listo, quedaste inscrito. Sigue con el paso 2.";$("paso-2").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
- catch(err){regWA(d,skills,m)}
- finally{b.disabled=false}});
+ const b=$("r-btn");b.disabled=true;
+ const ahora=new Date().toISOString();reg={...d,compromiso:true,anonimiza:true,autoriza_datos:true,creado:reg?.creado||ahora,actualizado:ahora};grabar(LSR,reg);prefill=true;
+ if(modo==="db"){try{await db.doc("registros/"+uid).set(reg)}catch(err){}}
+ mostrarEnvio("r-env-row","r-env",{tipo:"Inscripción",nombre:d.nombre,correo:d.correo,cargo:d.cargo,entidad:d.entidad,ciudad:d.ciudad,skills:skills.map(nombreSkill).join(", "),plazo:d.fecha_compromiso,compromisos:"Sí: probar y evaluar, casos anonimizados, autorización de datos (Ley 1581 de 2012)"});
+ $("r-btn").textContent="Actualizar inscripción";b.disabled=false;m.className="msg ok";m.textContent="Último paso: toca «Enviar inscripción». Se abre una página de Google que confirma que llegó.";render()});
 
 $("r-del").addEventListener("click",async()=>{const m=$("r-msg"),b=$("r-del");
  if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Confirmar: borrar inscripción, avance y evaluaciones";return}
  b.disabled=true;m.className="msg";m.textContent="Borrando…";
- try{await db.doc("feedback/"+uid).delete().catch(()=>{});await db.doc("avance/"+uid).delete().catch(()=>{});await db.doc("registros/"+uid).delete();prefill=false;
-  pasos={};try{localStorage.removeItem(LS)}catch(e){}
-  $("f-reg").reset();$("r-fecha").value=enDias(14);$("r-btn").textContent="Inscribirme";m.className="msg ok";m.textContent="Tus datos quedaron borrados.";render()}
+ try{if(modo==="db"){await db.doc("feedback/"+uid).delete().catch(()=>{});await db.doc("avance/"+uid).delete().catch(()=>{});await db.doc("registros/"+uid).delete()}prefill=false;reg=null;fb={items:{}};
+  pasos={};try{localStorage.removeItem(LS);localStorage.removeItem(LSR);localStorage.removeItem(LSF)}catch(e){}$("r-env-row").hidden=true;$("b-env-row").hidden=true;
+  $("f-reg").reset();$("r-fecha").value=enDias(14);$("r-btn").textContent="Inscribirme";m.className="msg ok";m.textContent="Quedaron borrados de esta página. Para borrar lo que enviaste a la hoja, escríbele a Javier al 301 610 3759.";render()}
  catch(err){m.className="msg err";m.textContent="No se pudo borrar. Escríbele a Javier para que lo haga."}
  finally{b.disabled=false;b.dataset.ok="";b.textContent="Borrar mi inscripción"}});
 
 const leerFb=()=>({caso:$("b-caso").value,nota:Number((document.querySelector('input[name=nota]:checked')||{}).value||3),ahorro:$("b-ahorro").value,seguir:$("b-seguir").value,error:$("b-error").value.trim(),cambio:$("b-cambio").value.trim(),fecha:hoy()});
-function fbWA(sk,v,m){modo="wa";const n=v.nota;
-  fb={items:{...(fb.items||{}),[sk]:v}};grabar(LSF,fb.items);
-  mostrarWA("b-wa-row","b-wa","fb",`Evaluación de Sustanciador\nDe: ${reg?.nombre||"-"}\nSkill: ${nombreSkill(sk)}\nCon qué la probé: ${v.caso}\n¿Hizo lo que esperaba? ${v.nota} de 5\nTiempo ahorrado: ${v.ahorro}\n¿La seguiría usando? ${v.seguir}\nQué falló o inventó: ${v.error||"-"}\nQué le cambiaría: ${v.cambio||"-"}`);
-  m.className="msg ok";m.textContent="Toca Enviar por WhatsApp para que Javier reciba tu evaluación.";$("b-error").value="";$("b-cambio").value="";render();}
 $("f-fb").addEventListener("submit",async e=>{e.preventDefault();const m=$("b-msg");m.className="msg err";
- const vacio=!$("b-error").value.trim()&&!$("b-cambio").value.trim();
- if(modo==="wa"&&!vacio)return fbWA($("b-skill").value,leerFb(),m);
- if(modo!=="wa"&&(!db||!uid))return m.textContent="Abre esta página en claude.ai con tu cuenta.";
  if(!fbOk)return m.textContent="Aún estoy cargando tus evaluaciones; intenta en unos segundos.";
- const v=leerFb();
+ const v=leerFb(),sk=$("b-skill").value;
  if(!v.error&&!v.cambio)return m.textContent="Escribe al menos qué falló o qué le cambiarías: eso es lo más útil.";
- const b=$("b-btn");b.disabled=true;m.className="msg";m.textContent="Guardando…";
- try{const items={...(fb.items||{}),[$("b-skill").value]:v};await db.doc("feedback/"+uid).set({items,actualizado:new Date().toISOString()});
-  m.className="msg ok";m.textContent="Gracias. Tu evaluación quedó guardada.";$("b-error").value="";$("b-cambio").value=""}
- catch(err){fbWA($("b-skill").value,v,m)}
- finally{b.disabled=false}});
+ const b=$("b-btn");b.disabled=true;
+ fb={...fb,items:{...(fb.items||{}),[sk]:v}};grabar(LSF,fb.items);
+ if(modo==="db"){try{await db.doc("feedback/"+uid).set({items:fb.items,actualizado:new Date().toISOString()})}catch(err){}}
+ mostrarEnvio("b-env-row","b-env",{tipo:"Evaluación",nombre:reg?.nombre,correo:reg?.correo,skill:nombreSkill(sk),caso:v.caso,nota:v.nota,ahorro:v.ahorro,seguir:v.seguir,error:v.error,cambio:v.cambio});
+ b.disabled=false;m.className="msg ok";m.textContent="Último paso: toca «Enviar evaluación». Se abre una página de Google que confirma que llegó.";$("b-error").value="";$("b-cambio").value="";render()});
+for(const[id,msg]of[["r-env","r-msg"],["b-env","b-msg"]])$(id).addEventListener("click",()=>{$(msg).className="msg ok";$(msg).textContent="Enviado. Revisa que la página de Google diga que se registró tu respuesta."});
 
 render();
 const espera=setTimeout(()=>{if(!regOk)$("estado").textContent="No pude cargar tu inscripción. Recarga la página dentro de claude.ai."},10000);
-(async()=>{const C=window.claude;if(!C||!C.use){clearTimeout(espera);conectado=true;modoWA();render();return}
+(async()=>{const C=window.claude;if(!C||!C.use){clearTimeout(espera);conectado=true;modoLocal();render();return}
  let user=null;try{[db,user]=await Promise.all([C.use("db"),C.use("user")])}catch(e){}
  owner=(await user?.isOwner?.().catch(()=>false))??false;
  try{uid=user?await user.id():null}catch(e){uid=null}
  conectado=true;
- if(!db||!uid){clearTimeout(espera);modoWA();render();return}
+ if(!db||!uid){clearTimeout(espera);modoLocal();render();return}
  modo="db";
  db.doc("registros/"+uid).onSnapshot(s=>{clearTimeout(espera);reg=s.exists?s.data():null;regOk=true;render()},()=>{clearTimeout(espera);regOk=true;render()});
  db.doc("feedback/"+uid).onSnapshot(s=>{fb=s.exists?s.data():{};fbOk=true;render()},()=>{fbOk=true;render()});
