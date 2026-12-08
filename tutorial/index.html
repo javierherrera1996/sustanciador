@@ -114,11 +114,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </div>
   <div><label>Skills que vas a probar (mínimo dos)</label><div class="checks" id="r-skills"></div></div>
   <div class="pledge">
-   <label><input type="checkbox" id="r-comp"> Me comprometo a probar las skills que marqué y a dejar mi evaluación en esta página antes de la fecha indicada.</label>
+   <label><input type="checkbox" id="r-comp"> Me comprometo a probar las skills que marqué y a enviar mi evaluación antes de la fecha indicada.</label>
    <label><input type="checkbox" id="r-anon"> Usaré casos de práctica o expedientes anonimizados. No cargaré información real reservada, de menores, de salud o de víctimas.</label>
    <label><input type="checkbox" id="r-datos"> Autorizo a Javier Herrera a usar estos datos solo para coordinar el piloto y contactarme sobre mi evaluación (Ley 1581 de 2012). Puedo pedir que los corrija o los borre cuando quiera.</label>
   </div>
   <div><button type="submit" id="r-btn">Inscribirme</button> <button type="button" class="ghost" id="r-del" hidden>Borrar mi inscripción</button> <span class="msg" id="r-msg" role="status"></span></div>
+  <div class="row" id="r-wa-row" hidden><a class="btn" id="r-wa" href="https://wa.me/573016103759">Enviar por WhatsApp</a> <button type="button" class="ghost" data-copytxt="reg">Copiar texto</button></div>
  </form>
 </li>
 
@@ -195,6 +196,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <div><label for="b-error">¿Inventó algo, se equivocó o se saltó un paso? Cuéntalo con detalle</label><textarea id="b-error"></textarea></div>
    <div><label for="b-cambio">¿Qué le cambiarías o qué le falta?</label><textarea id="b-cambio"></textarea></div>
    <div><button type="submit" id="b-btn">Guardar evaluación</button> <span class="msg" id="b-msg" role="status"></span></div>
+   <div class="row" id="b-wa-row" hidden><a class="btn" id="b-wa" href="https://wa.me/573016103759">Enviar por WhatsApp</a> <button type="button" class="ghost" data-copytxt="fb">Copiar texto</button></div>
   </form>
   <div id="fb-mias" style="margin-top:16px"></div>
  </div></div>
@@ -253,9 +255,13 @@ const hoy=()=>iso(new Date());
 const enDias=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
 const fechaTxt=s=>{if(!s)return"";const[a,m,d]=String(s).slice(0,10).split("-").map(Number);return new Date(a,m-1,d).toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"})};
 const nombreSkill=id=>(SKILLS.find(s=>s.id===id)||{}).nombre||id;
-const LS="sustanciador-pasos";
-let db=null,uid=null,owner=false,conectado=false,reg=null,regOk=false,fb={},fbOk=false,prefill=false,avOk=false,todos={reg:{},fb:{},av:{}};
+const LS="sustanciador-pasos",LSR="sustanciador-reg",LSF="sustanciador-fb",WA="573016103759";
+let modo=null,textos={reg:"",fb:""},db=null,uid=null,owner=false,conectado=false,reg=null,regOk=false,fb={},fbOk=false,prefill=false,avOk=false,todos={reg:{},fb:{},av:{}};
 let pasos={};try{pasos=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){pasos={}}
+const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")??d}catch(e){return d}};
+const grabar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function modoWA(){modo="wa";reg=leer(LSR,null);fb={items:leer(LSF,{})};regOk=true;fbOk=true}
+function mostrarWA(fila,enlace,clave,texto){textos[clave]=texto;$(enlace).href="https://wa.me/"+WA+"?text="+encodeURIComponent(texto);$(fila).hidden=false}
 
 function hechoDe(k,r,p,items){p=p||{};items=items||{};const comp=(r&&r.skills)||[];
  return k==="inscripcion"?!!r:k==="subida"?SKILLS.every(s=>p["s_"+s.id]):k==="evaluacion"?(comp.length>0&&comp.every(s=>items[s])):!!p[k]}
@@ -270,8 +276,8 @@ $("casos").innerHTML=CASOS.map((c,i)=>`<div class="caso"><b>${esc(c.s)}</b><pre 
 $("r-fecha").value=enDias(14);
 
 $("dl").addEventListener("click",e=>{const a=e.target.closest("a");if(a)a.classList.add("bajado")});
-document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const t=b.textContent;
- try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent="Copiado"}catch(err){b.textContent="Selecciona el texto y cópialo"}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy],[data-copytxt]");if(!b)return;const t=b.textContent;
+ try{await navigator.clipboard.writeText(b.dataset.copytxt?textos[b.dataset.copytxt]:$(b.dataset.copy).textContent);b.textContent="Copiado"}catch(err){b.textContent="Selecciona el texto y cópialo"}
  setTimeout(()=>b.textContent=t,1800)});
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;pasos={...pasos,[k]:e.target.checked};guardar();render()});
 
@@ -290,9 +296,9 @@ function render(){
  const n=REQ.filter(hecho).length,sig=REQ.find(k=>!hecho(k));
  $("prog").textContent=n===REQ.length?"Completaste los seis pasos. Gracias.":`Llevas ${n} de ${REQ.length} pasos. Sigue con: ${NOMBRES[sig]}.`;
  $("bar").style.width=Math.round(100*n/REQ.length)+"%";
- $("r-del").hidden=!reg;
+ $("r-del").hidden=!reg||modo==="wa";
  const comp=reg?.skills||[],items=fb.items||{},hechas=comp.filter(s=>items[s]).length;
- $("estado").textContent=!conectado?"Cargando…":!db||!uid?"Abre esta página en claude.ai con tu cuenta para inscribirte":!regOk?"Cargando…":!reg?(owner?"Eres el dueño de la página":"Aún no estás inscrito"):`Inscrito · plazo de evaluación: ${fechaTxt(reg.fecha_compromiso)}`;
+ $("estado").textContent=!conectado?"Cargando…":modo==="wa"?(reg?"Inscripción preparada en este navegador":"Tu inscripción y tu evaluación le llegan a Javier por WhatsApp"):!regOk?"Cargando…":!reg?(owner?"Eres el dueño de la página":"Aún no estás inscrito"):`Inscrito · plazo de evaluación: ${fechaTxt(reg.fecha_compromiso)}`;
  if(reg&&!prefill){prefill=true;$("r-nombre").value=reg.nombre||"";$("r-correo").value=reg.correo||"";$("r-cargo").value=reg.cargo||"";$("r-entidad").value=reg.entidad||"";$("r-ciudad").value=reg.ciudad||"";$("r-fecha").value=reg.fecha_compromiso||enDias(14);
   for(const c of $("r-skills").querySelectorAll("input"))c.checked=comp.includes(c.value);for(const k of["r-comp","r-anon","r-datos"])$(k).checked=true;$("r-btn").textContent="Actualizar inscripción"}
  $("fb-prog").textContent=reg?`Te comprometiste a evaluar ${comp.map(nombreSkill).join(", ")} antes del ${fechaTxt(reg.fecha_compromiso)}. Llevas ${hechas} de ${comp.length}.`:"Aún no hay evaluaciones.";
@@ -315,6 +321,9 @@ function panel(){const R=todos.reg,F=todos.fb,A=todos.av,ids=Object.keys(R);let 
  const csv=(cols,rows)=>[cols.join(","),...rows.map(r=>cols.map(c=>`"${String(r[c]??"").replace(/"/g,'""')}"`).join(","))].join("\n");
  $("p-csv1").onclick=()=>copiarA(csv(cI,filasIns),$("p-msg"));$("p-csv2").onclick=()=>copiarA(csv(cF,filasFb),$("p-msg"))}
 
+function regWA(d,skills,m){modo="wa";reg={...d,creado:hoy()};grabar(LSR,reg);prefill=true;$("r-btn").textContent="Actualizar inscripción";
+  mostrarWA("r-wa-row","r-wa","reg",`Inscripción al piloto Sustanciador\nNombre: ${d.nombre}\nCorreo: ${d.correo}\nCargo: ${d.cargo}\nDónde trabajo: ${d.entidad}\nCiudad: ${d.ciudad||"-"}\nSkills que voy a probar: ${skills.map(nombreSkill).join(", ")}\nEnviaré mi evaluación antes del: ${fechaTxt(d.fecha_compromiso)}\nAcepto los tres compromisos: probar y evaluar, usar casos anonimizados y la autorización de datos (Ley 1581 de 2012).`);
+  m.className="msg ok";m.textContent="Último paso: toca Enviar por WhatsApp para que Javier reciba tu inscripción.";render();}
 $("f-reg").addEventListener("submit",async e=>{e.preventDefault();const m=$("r-msg");m.className="msg err";
  const skills=[...$("r-skills").querySelectorAll("input:checked")].map(c=>c.value);
  const d={nombre:$("r-nombre").value.trim(),correo:$("r-correo").value.trim(),cargo:$("r-cargo").value,entidad:$("r-entidad").value,ciudad:$("r-ciudad").value.trim(),skills,fecha_compromiso:$("r-fecha").value};
@@ -322,12 +331,12 @@ $("f-reg").addEventListener("submit",async e=>{e.preventDefault();const m=$("r-m
  if(skills.length<2)return m.textContent="Marca al menos dos skills para probar.";
  if(!d.fecha_compromiso||d.fecha_compromiso<hoy())return m.textContent="La fecha de tu evaluación debe ser hoy o después.";
  if(!$("r-comp").checked||!$("r-anon").checked||!$("r-datos").checked)return m.textContent="Para inscribirte debes aceptar los tres compromisos.";
- if(!db||!uid)return m.textContent="Abre esta página en claude.ai con tu cuenta para inscribirte.";
+ if(modo==="wa")return regWA(d,skills,m);
  if(!regOk)return m.textContent="Aún estoy cargando tu inscripción; intenta en unos segundos.";
  const b=$("r-btn");b.disabled=true;m.className="msg";m.textContent="Guardando…";
  try{const ahora=new Date().toISOString();await db.doc("registros/"+uid).set({...d,compromiso:true,anonimiza:true,autoriza_datos:true,creado:reg?.creado||ahora,actualizado:ahora});
   m.className="msg ok";m.textContent="Listo, quedaste inscrito. Sigue con el paso 2.";$("paso-2").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
- catch(err){m.className="msg err";m.textContent="No se pudo guardar. Si te compartieron la página solo para ver, pídele a Javier acceso para interactuar."}
+ catch(err){regWA(d,skills,m)}
  finally{b.disabled=false}});
 
 $("r-del").addEventListener("click",async()=>{const m=$("r-msg"),b=$("r-del");
@@ -339,25 +348,33 @@ $("r-del").addEventListener("click",async()=>{const m=$("r-msg"),b=$("r-del");
  catch(err){m.className="msg err";m.textContent="No se pudo borrar. Escríbele a Javier para que lo haga."}
  finally{b.disabled=false;b.dataset.ok="";b.textContent="Borrar mi inscripción"}});
 
+const leerFb=()=>({caso:$("b-caso").value,nota:Number((document.querySelector('input[name=nota]:checked')||{}).value||3),ahorro:$("b-ahorro").value,seguir:$("b-seguir").value,error:$("b-error").value.trim(),cambio:$("b-cambio").value.trim(),fecha:hoy()});
+function fbWA(sk,v,m){modo="wa";const n=v.nota;
+  fb={items:{...(fb.items||{}),[sk]:v}};grabar(LSF,fb.items);
+  mostrarWA("b-wa-row","b-wa","fb",`Evaluación de Sustanciador\nDe: ${reg?.nombre||"-"}\nSkill: ${nombreSkill(sk)}\nCon qué la probé: ${v.caso}\n¿Hizo lo que esperaba? ${v.nota} de 5\nTiempo ahorrado: ${v.ahorro}\n¿La seguiría usando? ${v.seguir}\nQué falló o inventó: ${v.error||"-"}\nQué le cambiaría: ${v.cambio||"-"}`);
+  m.className="msg ok";m.textContent="Toca Enviar por WhatsApp para que Javier reciba tu evaluación.";$("b-error").value="";$("b-cambio").value="";render();}
 $("f-fb").addEventListener("submit",async e=>{e.preventDefault();const m=$("b-msg");m.className="msg err";
- if(!db||!uid)return m.textContent="Abre esta página en claude.ai con tu cuenta.";
+ const vacio=!$("b-error").value.trim()&&!$("b-cambio").value.trim();
+ if(modo==="wa"&&!vacio)return fbWA($("b-skill").value,leerFb(),m);
+ if(modo!=="wa"&&(!db||!uid))return m.textContent="Abre esta página en claude.ai con tu cuenta.";
  if(!fbOk)return m.textContent="Aún estoy cargando tus evaluaciones; intenta en unos segundos.";
- const v={caso:$("b-caso").value,nota:Number((document.querySelector('input[name=nota]:checked')||{}).value||3),ahorro:$("b-ahorro").value,seguir:$("b-seguir").value,error:$("b-error").value.trim(),cambio:$("b-cambio").value.trim(),fecha:hoy()};
+ const v=leerFb();
  if(!v.error&&!v.cambio)return m.textContent="Escribe al menos qué falló o qué le cambiarías: eso es lo más útil.";
  const b=$("b-btn");b.disabled=true;m.className="msg";m.textContent="Guardando…";
  try{const items={...(fb.items||{}),[$("b-skill").value]:v};await db.doc("feedback/"+uid).set({items,actualizado:new Date().toISOString()});
   m.className="msg ok";m.textContent="Gracias. Tu evaluación quedó guardada.";$("b-error").value="";$("b-cambio").value=""}
- catch(err){m.className="msg err";m.textContent="No se pudo guardar. Si te compartieron la página solo para ver, pídele a Javier acceso para interactuar."}
+ catch(err){fbWA($("b-skill").value,v,m)}
  finally{b.disabled=false}});
 
 render();
 const espera=setTimeout(()=>{if(!regOk)$("estado").textContent="No pude cargar tu inscripción. Recarga la página dentro de claude.ai."},10000);
-(async()=>{const C=window.claude;if(!C||!C.use){clearTimeout(espera);conectado=true;render();return}
+(async()=>{const C=window.claude;if(!C||!C.use){clearTimeout(espera);conectado=true;modoWA();render();return}
  let user=null;try{[db,user]=await Promise.all([C.use("db"),C.use("user")])}catch(e){}
  owner=(await user?.isOwner?.().catch(()=>false))??false;
  try{uid=user?await user.id():null}catch(e){uid=null}
  conectado=true;
- if(!db||!uid){clearTimeout(espera);regOk=true;render();return}
+ if(!db||!uid){clearTimeout(espera);modoWA();render();return}
+ modo="db";
  db.doc("registros/"+uid).onSnapshot(s=>{clearTimeout(espera);reg=s.exists?s.data():null;regOk=true;render()},()=>{clearTimeout(espera);regOk=true;render()});
  db.doc("feedback/"+uid).onSnapshot(s=>{fb=s.exists?s.data():{};fbOk=true;render()},()=>{fbOk=true;render()});
  db.doc("avance/"+uid).onSnapshot(s=>{const remoto=(s.exists&&s.data().pasos)||{};
